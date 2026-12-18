@@ -55,7 +55,7 @@ const testimonials = [
     name: 'Amine Benali',
     role: 'Diplômé 2023',
     content:
-      "H3E a transformé mon parcours professionnel. Les formations sont d'une qualité exceptionnelle et le réseau Alumni m'a ouvert de nombreuses portes.",
+      "H3E a transformé mon parcours professionnel. Les formations sont d'une qualité exceptionnelle et le réseau des ambassadeurs m'a ouvert de nombreuses portes.",
     rating: 5,
   },
   {
@@ -67,9 +67,9 @@ const testimonials = [
   },
   {
     name: 'Karim El Fassi',
-    role: 'Alumni & Mentor',
+    role: 'Ambassadeur & mentor',
     content:
-      "Être membre du réseau Alumni me permet de partager mon expérience avec la nouvelle génération. C'est extrêmement gratifiant.",
+      "Être membre du réseau des ambassadeurs me permet de partager mon expérience avec la nouvelle génération. C'est extrêmement gratifiant.",
     rating: 5,
   },
 ];

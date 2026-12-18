@@ -15,23 +15,23 @@ import { Button } from '@/components/ui/Button';
 
 const alumni = [
   { name: 'Amine Benali', role: 'CEO, TechStart', year: '2020', field: 'Entrepreneuriat', location: 'Paris, FR', quote: "H3E m'a donné les outils et le réseau pour lancer ma startup." },
-  { name: 'Sophie Martin', role: 'Product Manager, Google', year: '2019', field: 'Informatique', location: 'Dublin, IE', quote: "Les formations et le réseau Alumni m'ont ouvert les portes de la tech." },
+  { name: 'Sophie Martin', role: 'Product Manager, Google', year: '2019', field: 'Informatique', location: 'Dublin, IE', quote: "Les formations et le réseau des ambassadeurs m'ont ouvert les portes de la tech." },
   { name: 'Karim El Fassi', role: 'Consultant Senior, McKinsey', year: '2018', field: 'Management', location: 'Casablanca, MA', quote: "L'excellence pédagogique de H3E est reconnue dans tout le monde professionnel." },
   { name: 'Linda Chen', role: 'Data Scientist, Microsoft', year: '2021', field: 'Data Science', location: 'Seattle, US', quote: "La formation en IA m'a préparée aux défis réels de la data science." },
   { name: 'Omar Diallo', role: 'CFO, FinCorp', year: '2017', field: 'Finance', location: 'Abidjan, CI', quote: 'Le diplôme H3E est un vrai tremplin pour une carrière internationale.' },
-  { name: 'Maria Rossi', role: 'Marketing Director, LVMH', year: '2019', field: 'Marketing', location: 'Milan, IT', quote: 'Le réseau Alumni est une communauté soudée et bienveillante.' },
+  { name: 'Maria Rossi', role: 'Marketing Director, LVMH', year: '2019', field: 'Marketing', location: 'Milan, IT', quote: 'Le réseau des ambassadeurs est une communauté soudée et bienveillante.' },
 ];
 
 const benefits = [
   {
     icon: Users,
     title: 'Réseau professionnel',
-    description: 'Connectez-vous avec 8 500+ alumni dans 45 pays. Échangez opportunités, conseils et expériences.',
+    description: 'Connectez-vous avec 8 500+ ambassadeurs dans 45 pays. Échangez opportunités, conseils et expériences.',
   },
   {
     icon: Briefcase,
     title: "Offres d'emploi exclusives",
-    description: "Accédez à des offres d'emploi et de stage partagées par nos alumni et entreprises partenaires.",
+    description: "Accédez à des offres d'emploi et de stage partagées par nos ambassadeurs et entreprises partenaires.",
   },
   {
     icon: GraduationCap,
@@ -40,7 +40,7 @@ const benefits = [
   },
   {
     icon: Award,
-    title: 'Événements Alumni',
+    title: 'Événements des ambassadeurs',
     description: 'Réunions, conférences et rencontres networking réservées aux membres du réseau.',
   },
 ];
@@ -49,7 +49,7 @@ export function AlumniPage() {
   return (
     <div>
       <PageHeader
-        title="Réseau Alumni"
+        title="Réseau des ambassadeurs"
         subtitle="Rejoignez un réseau dynamique de plus de 8 500 anciens étudiants à travers le monde. Échangez, partagez et grandissez ensemble."
       />
 
@@ -88,7 +88,7 @@ export function AlumniPage() {
           <div className="mx-auto max-w-2xl text-center">
             <Badge variant="accent">Nos diplômés</Badge>
             <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-foreground md:text-4xl">
-              Alumni qui inspirent
+              Ambassadeurs qui inspirent
             </h2>
             <p className="mt-4 text-lg text-muted-foreground">
               Découvrez le parcours d'anciens étudiants qui font la différence dans leur domaine.
@@ -143,7 +143,7 @@ export function AlumniPage() {
                 Vous êtes diplômé H3E ?
               </h2>
               <p className="mt-4 text-lg text-white/80">
-                Rejoignez le réseau Alumni et restez connecté à votre communauté. C'est gratuit.
+                Rejoignez le réseau des ambassadeurs et restez connecté à votre communauté. C'est gratuit.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">
                 <Button asChild size="xl" variant="accent">

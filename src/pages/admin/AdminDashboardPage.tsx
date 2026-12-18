@@ -137,7 +137,7 @@ const TABS: EntityTab[] = [
   },
   {
     key: 'alumni_profiles',
-    label: 'Marketplace (Alumni)',
+    label: 'Marketplace (Ambassadeurs)',
     icon: Users,
     fields: [
       { name: 'name', label: 'Nom complet', type: 'text', required: true },

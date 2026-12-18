@@ -83,23 +83,23 @@ const faqData = [
       {
         question: 'Comment contribuer à la bibliothèque ?',
         answer:
-          'Si vous êtes enseignant ou alumni, vous pouvez soumettre vos ressources via la page Contact. Notre équipe scientifique validera votre contribution avant publication.',
+          'Si vous êtes enseignant ou ambassadeur, vous pouvez soumettre vos ressources via la page Contact. Notre équipe scientifique validera votre contribution avant publication.',
       },
     ],
   },
   {
-    category: 'Alumni & Communauté',
+    category: 'Ambassadeurs & Communauté',
     icon: Users,
     items: [
       {
-        question: 'Comment rejoindre le réseau Alumni ?',
+        question: 'Comment rejoindre le réseau des ambassadeurs ?',
         answer:
-          "Le réseau Alumni est ouvert à tous les diplômés H3E. Après l'obtention de votre diplôme, vous recevrez automatiquement une invitation. Vous pouvez également vous inscrire via la page Alumni.",
+          "Le réseau des ambassadeurs est ouvert à tous les diplômés H3E. Après l'obtention de votre diplôme, vous recevrez automatiquement une invitation. Vous pouvez également vous inscrire via la page Ambassadeurs.",
       },
       {
         question: 'Puis-je devenir mentor ?',
         answer:
-          "Oui, si vous êtes alumni avec au moins 3 ans d'expérience professionnelle, vous pouvez devenir mentor. Contactez-nous via le formulaire de contact pour postuler.",
+          "Oui, si vous êtes ambassadeur avec au moins 3 ans d'expérience professionnelle, vous pouvez devenir mentor. Contactez-nous via le formulaire de contact pour postuler.",
       },
     ],
   },

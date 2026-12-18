@@ -17,7 +17,7 @@ const contactInfo = [
   { icon: Mail, label: 'Email', value: SITE.email, href: `mailto:${SITE.email}` },
   { icon: Phone, label: 'Téléphone', value: SITE.phone, href: `tel:${SITE.phone}` },
   { icon: MapPin, label: 'Adresse', value: SITE.address, href: '#' },
-  { icon: Clock, label: 'Horaires', value: 'Lun - Ven, 9h00 - 18h00', href: '#' },
+  { icon: Clock, label: 'Horaires', value: 'Lun - Ven, de 8 h à 16 h', href: '#' },
 ];
 
 export function ContactPage() {

@@ -55,7 +55,7 @@ export function MarketplacePage() {
   return (
     <div>
       <PageHeader
-        title="Alumni à l'honneur"
+        title="Ambassadeurs à l'honneur"
         subtitle="Découvrez les parcours, les expertises et les réussites des talents formés par H3E."
       >
         <Badge variant="accent">
@@ -70,7 +70,7 @@ export function MarketplacePage() {
             <div className="relative flex-1">
               <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <Input
-                placeholder="Rechercher un alumni, un métier ou un domaine..."
+                placeholder="Rechercher un ambassadeur, un métier ou un domaine..."
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
                 className="pl-10"
@@ -123,7 +123,7 @@ export function MarketplacePage() {
           ) : filteredProfiles.length === 0 ? (
             <div className="rounded-xl border border-dashed border-border bg-background py-20 text-center">
               <Search className="mx-auto mb-4 h-12 w-12 text-muted-foreground/50" />
-              <p className="text-lg font-medium text-foreground">Aucun alumni trouvé</p>
+              <p className="text-lg font-medium text-foreground">Aucun ambassadeur trouvé</p>
               <p className="mt-1 text-sm text-muted-foreground">Essayez un autre nom ou domaine.</p>
             </div>
           ) : (
@@ -173,7 +173,7 @@ export function MarketplacePage() {
             <div className="absolute -right-20 -top-20 h-60 w-60 rounded-full bg-accent/20 blur-3xl" />
             <div className="relative mx-auto max-w-2xl">
               <Award className="mx-auto h-10 w-10 text-white" />
-              <h2 className="mt-4 font-display text-3xl font-bold text-white md:text-4xl">Vous êtes alumni H3E ?</h2>
+              <h2 className="mt-4 font-display text-3xl font-bold text-white md:text-4xl">Vous êtes ambassadeur H3E ?</h2>
               <p className="mt-4 text-lg text-white/80">Rejoignez le réseau et faites connaître votre parcours à toute la communauté.</p>
               <Button asChild size="lg" variant="accent" className="mt-8">
                 <Link to="/alumni">
