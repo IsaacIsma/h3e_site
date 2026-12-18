@@ -10,14 +10,14 @@ export function NotFoundPage() {
         Page introuvable
       </h1>
       <p className="mt-3 max-w-md text-muted-foreground">
-        La page que vous recherchez n'existe pas ou a ete deplacee. Verifiez l'URL
-        ou revenez a la page d'accueil.
+        La page que vous recherchez n'existe pas ou a été déplacée. Vérifiez l'URL
+        ou revenez à la page d'accueil.
       </p>
       <div className="mt-8 flex flex-col gap-3 sm:flex-row">
         <Button asChild size="lg">
           <Link to="/">
             <Home className="h-4 w-4" />
-            Retour a l'accueil
+            Retour à l'accueil
           </Link>
         </Button>
         <Button asChild size="lg" variant="outline">

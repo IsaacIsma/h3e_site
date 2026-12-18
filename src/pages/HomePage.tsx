@@ -35,41 +35,41 @@ interface BannerVideo {
 const whyChoose = [
   {
     icon: BookOpen,
-    title: 'Contenu de qualite',
-    description: 'Des cours crees par des experts reconnus dans leur domaine.',
+    title: 'Contenu de qualité',
+    description: 'Des cours créés par des experts reconnus dans leur domaine.',
   },
   {
     icon: TrendingUp,
     title: 'Apprentissage flexible',
-    description: 'Apprenez a votre rythme, ou que vous soyez.',
+    description: 'Apprenez à votre rythme, où que vous soyez.',
   },
   {
     icon: Award,
     title: 'Certifications reconnues',
-    description: 'Obtenez des certificats valorises par les employeurs.',
+    description: 'Obtenez des certificats valorisés par les employeurs.',
   },
 ];
 
 const testimonials = [
   {
     name: 'Amine Benali',
-    role: 'Diplome 2023',
+    role: 'Diplômé 2023',
     content:
-      'H3E a transforme mon parcours professionnel. Les formations sont d une qualite exceptionnelle et le reseau Alumni m a ouvert de nombreuses portes.',
+      "H3E a transformé mon parcours professionnel. Les formations sont d'une qualité exceptionnelle et le réseau Alumni m'a ouvert de nombreuses portes.",
     rating: 5,
   },
   {
     name: 'Sophie Martin',
-    role: 'Etudiante en Management',
+    role: 'Étudiante en management',
     content:
-      'La bibliotheque numerique est une mine d or. J ai acces a tous les ressources dont j ai besoin, quand je veux, ou je veux.',
+      "La bibliothèque numérique est une mine d'or. J'ai accès à toutes les ressources dont j'ai besoin, quand je veux, où je veux.",
     rating: 5,
   },
   {
     name: 'Karim El Fassi',
     role: 'Alumni & Mentor',
     content:
-      'Etre membre du reseau Alumni me permet de partager mon experience avec la nouvelle generation. C est extremement gratifiant.',
+      "Être membre du réseau Alumni me permet de partager mon expérience avec la nouvelle génération. C'est extrêmement gratifiant.",
     rating: 5,
   },
 ];
@@ -118,7 +118,7 @@ export function HomePage() {
               Formations populaires
             </h2>
             <p className="mt-4 text-lg text-muted-foreground">
-              Decouvrez les formations les plus appreciees par nos etudiants.
+              Découvrez les formations les plus appréciées par nos étudiants.
             </p>
           </div>
           <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
@@ -144,7 +144,7 @@ export function HomePage() {
                   <div className="mt-5 flex items-center gap-2 text-sm text-muted-foreground">
                     <Star className="h-4 w-4 fill-yellow-400 text-yellow-400" />
                     <span className="font-semibold text-foreground">{course.rating}</span>
-                    <span>({course.students.toLocaleString('fr-FR')} etudiants)</span>
+                    <span>({course.students.toLocaleString('fr-FR')} étudiants)</span>
                   </div>
                   <Button asChild variant="accent" className="mt-6 self-end">
                     <Link to="/formations">En savoir plus</Link>
@@ -169,7 +169,7 @@ export function HomePage() {
               Pourquoi choisir H3E ?
             </h2>
             <p className="mt-4 text-lg text-white/80">
-              Nous offrons une experience d apprentissage unique et adaptee a vos besoins.
+              Nous offrons une expérience d'apprentissage unique et adaptée à vos besoins.
             </p>
           </div>
           <div className="mt-12 grid grid-cols-1 gap-10 md:grid-cols-3">
@@ -191,13 +191,13 @@ export function HomePage() {
         <div className="container-h3e text-center">
           <h2 className="font-display text-3xl font-bold tracking-tight text-foreground md:text-4xl">Nos ambitions</h2>
           <p className="mx-auto mt-4 max-w-3xl text-lg leading-relaxed text-muted-foreground">
-            H3E est une plateforme specialisee dans le developpement du potentiel humain et la formation de leaders. Nous croyons que chaque individu possede une capacite unique a evoluer, a reussir et a impacter positivement son environnement.
+            H3E est une plateforme spécialisée dans le développement du potentiel humain et la formation de leaders. Nous croyons que chaque individu possède une capacité unique à évoluer, à réussir et à impacter positivement son environnement.
           </p>
           <div className="mx-auto mt-12 grid max-w-5xl grid-cols-1 gap-6 md:grid-cols-3">
             {[
-              { value: '+ 10 000', label: 'Apprenants enregistres' },
+              { value: '+ 10 000', label: 'Apprenants enregistrés' },
               { value: '+ 500', label: 'Projets' },
-              { value: '+ 25', label: 'Pays representes' },
+              { value: '+ 25', label: 'Pays représentés' },
             ].map((stat) => (
               <div key={stat.label} className="rounded-2xl border border-border bg-card px-6 py-10 shadow-sm transition-shadow hover:shadow-md">
                 <div className="font-display text-4xl font-bold text-accent">{stat.value}</div>
@@ -215,9 +215,9 @@ export function HomePage() {
       <section className="py-16 md:py-24">
         <div className="container-h3e">
           <div className="mx-auto max-w-2xl text-center">
-            <Badge variant="accent">Temoignages</Badge>
+            <Badge variant="accent">Témoignages</Badge>
             <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-foreground md:text-4xl">
-              Ce que disent nos etudiants
+              Ce que disent nos étudiants
             </h2>
           </div>
 
@@ -264,10 +264,10 @@ export function HomePage() {
             <div className="absolute -bottom-20 -left-20 h-60 w-60 rounded-full bg-accent/20 blur-3xl" />
             <div className="relative mx-auto max-w-2xl">
               <h2 className="font-display text-3xl font-bold tracking-tight text-white md:text-4xl">
-                Pret a commencer votre parcours ?
+                Prêt à commencer votre parcours ?
               </h2>
               <p className="mt-4 text-lg text-white/80">
-                Rejoignez des milliers d'etudiants qui developpent leurs competences avec H3E.
+                Rejoignez des milliers d'étudiants qui développent leurs compétences avec H3E.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">
                 <Button asChild size="xl" variant="accent">

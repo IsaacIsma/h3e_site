@@ -28,18 +28,18 @@ interface Resource {
 }
 
 const resources: Resource[] = [
-  { id: 1, title: 'Principes de Management Moderne', type: 'Livre', category: 'Management', author: 'P. Drucker', year: 2024, rating: 4.8, downloads: 3200, description: 'Un ouvrage de reference sur les theories du management contemporain.' },
-  { id: 2, title: 'Introduction au Machine Learning', type: 'Video', category: 'Informatique', author: 'Dr. A. Singh', year: 2024, rating: 4.9, downloads: 5100, description: 'Series video de 12 episodes couvrant les bases du ML et du deep learning.' },
-  { id: 3, title: 'Analyse Financiere pour Debutants', type: 'Support de cours', category: 'Finance', author: 'Pr. M. Chen', year: 2023, rating: 4.6, downloads: 1800, description: 'Support complet pour comprendre les etats financiers et l analyse fondamentale.' },
-  { id: 4, title: 'SEO: Guide Complet 2024', type: 'Article', category: 'Marketing', author: 'S. Laurent', year: 2024, rating: 4.7, downloads: 2400, description: 'Strategies SEO avancees pour optimiser votre referencement naturel.' },
-  { id: 5, title: 'Droit du Travail Essentiel', type: 'Livre', category: 'Droit', author: 'J. Nakamura', year: 2023, rating: 4.5, downloads: 920, description: 'Les fondamentaux du droit du travail expliques clairement.' },
-  { id: 6, title: 'React & TypeScript: Bonnes Pratiques', type: 'Video', category: 'Informatique', author: 'K. El Amrani', year: 2024, rating: 4.9, downloads: 6800, description: 'Tutoriels video pour maitriser React avec TypeScript en production.' },
-  { id: 7, title: 'Psychologie du Leadership', type: 'Livre', category: 'Soft Skills', author: 'D. Goleman', year: 2023, rating: 4.8, downloads: 2900, description: 'Comprendre l intelligence emotionnelle et son role dans le leadership.' },
-  { id: 8, title: 'Cybersecurite: Les Bases', type: 'Support de cours', category: 'Informatique', author: 'A. Volkov', year: 2024, rating: 4.6, downloads: 3100, description: 'Support pedagogique couvrant les principes fondamentaux de la securite informatique.' },
-  { id: 9, title: 'Marketing de Contenu', type: 'Article', category: 'Marketing', author: 'E. Garcia', year: 2024, rating: 4.5, downloads: 1500, description: 'Strategies de content marketing pour construire votre marque.' },
-  { id: 10, title: 'Comptabilite pour Non-Comptables', type: 'Video', category: 'Finance', author: 'R. Okafor', year: 2023, rating: 4.4, downloads: 2200, description: 'Videos accessibles pour comprendre la comptabilite sans prerequis.' },
-  { id: 11, title: 'Gestion du Temps et Productivite', type: 'Livre', category: 'Soft Skills', author: 'M. Rossi', year: 2024, rating: 4.7, downloads: 4100, description: 'Methodes prouvees pour optimiser votre temps et votre productivite.' },
-  { id: 12, title: 'Initiation au Blockchain', type: 'Article', category: 'Informatique', author: 'T. Johnson', year: 2024, rating: 4.3, downloads: 1700, description: 'Introduction technique a la blockchain et ses applications.' },
+  { id: 1, title: 'Principes de management moderne', type: 'Livre', category: 'Management', author: 'P. Drucker', year: 2024, rating: 4.8, downloads: 3200, description: 'Un ouvrage de référence sur les théories du management contemporain.' },
+  { id: 2, title: 'Introduction au machine learning', type: 'Video', category: 'Informatique', author: 'Dr. A. Singh', year: 2024, rating: 4.9, downloads: 5100, description: 'Série vidéo de 12 épisodes couvrant les bases du ML et du deep learning.' },
+  { id: 3, title: 'Analyse financière pour débutants', type: 'Support de cours', category: 'Finance', author: 'Pr. M. Chen', year: 2023, rating: 4.6, downloads: 1800, description: "Support complet pour comprendre les états financiers et l'analyse fondamentale." },
+  { id: 4, title: 'SEO: Guide Complet 2024', type: 'Article', category: 'Marketing', author: 'S. Laurent', year: 2024, rating: 4.7, downloads: 2400, description: 'Stratégies SEO avancées pour optimiser votre référencement naturel.' },
+  { id: 5, title: 'Droit du Travail Essentiel', type: 'Livre', category: 'Droit', author: 'J. Nakamura', year: 2023, rating: 4.5, downloads: 920, description: 'Les fondamentaux du droit du travail expliqués clairement.' },
+  { id: 6, title: 'React & TypeScript: Bonnes Pratiques', type: 'Video', category: 'Informatique', author: 'K. El Amrani', year: 2024, rating: 4.9, downloads: 6800, description: 'Tutoriels vidéo pour maîtriser React avec TypeScript en production.' },
+  { id: 7, title: 'Psychologie du Leadership', type: 'Livre', category: 'Soft Skills', author: 'D. Goleman', year: 2023, rating: 4.8, downloads: 2900, description: "Comprendre l'intelligence émotionnelle et son rôle dans le leadership." },
+  { id: 8, title: 'Cybersécurité : les bases', type: 'Support de cours', category: 'Informatique', author: 'A. Volkov', year: 2024, rating: 4.6, downloads: 3100, description: 'Support pédagogique couvrant les principes fondamentaux de la sécurité informatique.' },
+  { id: 9, title: 'Marketing de Contenu', type: 'Article', category: 'Marketing', author: 'E. Garcia', year: 2024, rating: 4.5, downloads: 1500, description: 'Stratégies de content marketing pour construire votre marque.' },
+  { id: 10, title: 'Comptabilité pour non-comptables', type: 'Video', category: 'Finance', author: 'R. Okafor', year: 2023, rating: 4.4, downloads: 2200, description: 'Vidéos accessibles pour comprendre la comptabilité sans prérequis.' },
+  { id: 11, title: 'Gestion du temps et productivité', type: 'Livre', category: 'Soft Skills', author: 'M. Rossi', year: 2024, rating: 4.7, downloads: 4100, description: 'Méthodes prouvées pour optimiser votre temps et votre productivité.' },
+  { id: 12, title: 'Initiation à la blockchain', type: 'Article', category: 'Informatique', author: 'T. Johnson', year: 2024, rating: 4.3, downloads: 1700, description: 'Introduction technique à la blockchain et à ses applications.' },
 ];
 
 const typeIcons: Record<Resource['type'], typeof BookOpen> = {
@@ -76,8 +76,8 @@ export function BibliothequePage() {
   return (
     <div>
       <PageHeader
-        title="Bibliotheque"
-        subtitle="Une collection riche de ressources pedagogiques : livres, videos, articles et supports de cours accessibles a tous."
+        title="Bibliothèque"
+        subtitle="Une collection riche de ressources pédagogiques : livres, vidéos, articles et supports de cours accessibles à tous."
       />
 
       <section className="border-b border-border bg-background py-6">
@@ -123,7 +123,7 @@ export function BibliothequePage() {
                     : 'border border-border bg-background text-muted-foreground hover:bg-muted'
                 )}
               >
-                {t}
+                {t === 'Video' ? 'Vidéo' : t}
               </button>
             ))}
           </div>
@@ -133,13 +133,13 @@ export function BibliothequePage() {
       <section className="py-12 md:py-16">
         <div className="container-h3e">
           <p className="mb-6 text-sm text-muted-foreground">
-            {filtered.length} ressource{filtered.length > 1 ? 's' : ''} trouvee{filtered.length > 1 ? 's' : ''}
+            {filtered.length} ressource{filtered.length > 1 ? 's' : ''} trouvée{filtered.length > 1 ? 's' : ''}
           </p>
 
           {filtered.length === 0 ? (
             <div className="rounded-xl border border-dashed border-border py-20 text-center">
               <Search className="mx-auto mb-4 h-12 w-12 text-muted-foreground/50" />
-              <p className="text-lg font-medium text-foreground">Aucune ressource trouvee</p>
+              <p className="text-lg font-medium text-foreground">Aucune ressource trouvée</p>
             </div>
           ) : (
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -153,7 +153,7 @@ export function BibliothequePage() {
                           <Icon className="h-5 w-5 text-primary" />
                         </div>
                         <Badge variant={typeColors[resource.type] as 'default' | 'accent' | 'secondary' | 'success'}>
-                          {resource.type}
+                          {resource.type === 'Video' ? 'Vidéo' : resource.type}
                         </Badge>
                       </div>
                       <h3 className="font-display text-base font-semibold leading-snug text-foreground">
@@ -178,7 +178,7 @@ export function BibliothequePage() {
                       <div className="mt-4 border-t border-border pt-4">
                         <Button size="sm" variant="outline" className="w-full">
                           <Download className="h-3.5 w-3.5" />
-                          Telecharger
+                          Télécharger
                         </Button>
                       </div>
                     </CardContent>

@@ -45,7 +45,7 @@ export function AdminLoginPage() {
     setInfo(null);
 
     if (password.length < 6) {
-      setError('Le mot de passe doit contenir au moins 6 caracteres.');
+      setError('Le mot de passe doit contenir au moins 6 caractères.');
       return;
     }
     if (password !== confirmPassword) {
@@ -55,7 +55,7 @@ export function AdminLoginPage() {
 
     const whitelisted = await checkWhitelist(email);
     if (!whitelisted) {
-      setError("Cette adresse n'est pas autorisee a creer un compte administrateur.");
+      setError("Cette adresse n'est pas autorisée à créer un compte administrateur.");
       return;
     }
 
@@ -67,12 +67,12 @@ export function AdminLoginPage() {
     if (signUpError) {
       if (signUpError.code === 'weak_password' || signUpError.message.includes('weak')) {
         setError(
-          'Ce mot de passe est trop courant ou facile a deviner. Choisissez-en un plus solide : au moins 8 caracteres avec majuscules, minuscules et chiffres.'
+          'Ce mot de passe est trop courant ou facile à deviner. Choisissez-en un plus solide : au moins 8 caractères avec des majuscules, des minuscules et des chiffres.'
         );
       } else if (signUpError.message === 'User already registered') {
-        setError('Un compte existe deja avec cette adresse. Utilisez le formulaire de connexion.');
+        setError('Un compte existe déjà avec cette adresse. Utilisez le formulaire de connexion.');
       } else {
-        setError("La creation du compte a echoue. Verifiez l'adresse e-mail et reessayez.");
+        setError("La création du compte a échoué. Vérifiez l'adresse e-mail et réessayez.");
       }
       setBusy(false);
       return;
@@ -120,8 +120,8 @@ export function AdminLoginPage() {
             </h1>
             <p className="mt-2 text-center text-sm text-muted-foreground">
               {mode === 'setup'
-                ? "Premiere configuration : definissez le mot de passe de votre compte administrateur."
-                : 'Connectez-vous avec le compte administrateur pour gerer le contenu du site.'}
+                ? "Première configuration : définissez le mot de passe de votre compte administrateur."
+                : 'Connectez-vous avec le compte administrateur pour gérer le contenu du site.'}
             </p>
 
             {mode === 'setup' ? (
@@ -182,7 +182,7 @@ export function AdminLoginPage() {
 
                 <Button type="submit" className="w-full" disabled={busy}>
                   <UserPlus className="h-4 w-4" />
-                  {busy ? 'Configuration...' : 'Creer mon mot de passe'}
+                  {busy ? 'Configuration...' : 'Créer mon mot de passe'}
                 </Button>
                 <button
                   type="button"
@@ -192,7 +192,7 @@ export function AdminLoginPage() {
                   }}
                   className="w-full text-center text-sm text-muted-foreground transition-colors hover:text-foreground"
                 >
-                  J'ai deja un mot de passe — se connecter
+                  J'ai déjà un mot de passe — se connecter
                 </button>
               </form>
             ) : (
@@ -242,7 +242,7 @@ export function AdminLoginPage() {
 
             <p className="mt-6 flex items-center justify-center gap-2 text-xs text-muted-foreground">
               <Lock className="h-3.5 w-3.5" />
-              Acces reserve aux administrateurs autorises.
+              Accès réservé aux administrateurs autorisés.
             </p>
           </CardContent>
         </Card>

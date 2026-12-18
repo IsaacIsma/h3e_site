@@ -7,6 +7,7 @@ export interface FieldDef {
   label: string;
   type: 'text' | 'textarea' | 'number' | 'checkbox' | 'select' | 'date' | 'list' | 'file';
   options?: string[];
+  optionLabels?: Record<string, string>;
   accept?: string;
   help?: string;
   preview?: string | null;
@@ -111,7 +112,7 @@ export function EntityForm({
                     onChange={(e) => set(field.name, e.target.value)}
                     rows={4}
                     className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none"
-                    placeholder="Une ligne par element"
+                    placeholder="Une ligne par élément"
                   />
                 </>
               ) : field.type === 'file' ? (
@@ -166,7 +167,7 @@ export function EntityForm({
                   >
                     {(field.options ?? []).map((opt) => (
                       <option key={opt} value={opt}>
-                        {opt}
+                        {field.optionLabels?.[opt] ?? opt}
                       </option>
                     ))}
                   </select>

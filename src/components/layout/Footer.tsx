@@ -14,14 +14,14 @@ import { Logo } from '@/components/ui/Logo';
 const quickLinks = [
   { label: 'Accueil', path: '/' },
   { label: 'Formations', path: '/formations' },
-  { label: 'Evenements', path: '/evenements' },
+  { label: 'Événements', path: '/evenements' },
   { label: 'Marketplace', path: '/marketplace' },
 ];
 
 const supportLinks = [
   { label: 'FAQ', path: '/faq' },
   { label: 'Contact', path: '/contact' },
-  { label: 'Devenir Donateur', path: '/donateur' },
+  { label: 'Devenir donateur', path: '/donateur' },
 ];
 
 export function Footer() {
@@ -51,7 +51,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="mb-6 font-display text-xl font-bold text-white">Liens Rapides</h4>
+            <h4 className="mb-6 font-display text-xl font-bold text-white">Liens rapides</h4>
             <ul className="space-y-4">
               {quickLinks.map((link) => (
                 <li key={link.path}>

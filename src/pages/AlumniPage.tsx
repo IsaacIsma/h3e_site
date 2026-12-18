@@ -14,34 +14,34 @@ import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 
 const alumni = [
-  { name: 'Amine Benali', role: 'CEO, TechStart', year: '2020', field: 'Entrepreneuriat', location: 'Paris, FR', quote: 'H3E m a donne les outils et le reseau pour lancer ma startup.' },
-  { name: 'Sophie Martin', role: 'Product Manager, Google', year: '2019', field: 'Informatique', location: 'Dublin, IE', quote: 'Les formations et le reseau Alumni m ont ouvert les portes de la tech.' },
-  { name: 'Karim El Fassi', role: 'Consultant Senior, McKinsey', year: '2018', field: 'Management', location: 'Casablanca, MA', quote: 'L excellence pedagogique de H3E est reconnue dans tout le monde professionnel.' },
-  { name: 'Linda Chen', role: 'Data Scientist, Microsoft', year: '2021', field: 'Data Science', location: 'Seattle, US', quote: 'La formation en IA m a preparee aux defis reels de la data science.' },
-  { name: 'Omar Diallo', role: 'CFO, FinCorp', year: '2017', field: 'Finance', location: 'Abidjan, CI', quote: 'Le diplome H3E est un vrai tremplin pour une carriere internationale.' },
-  { name: 'Maria Rossi', role: 'Marketing Director, LVMH', year: '2019', field: 'Marketing', location: 'Milan, IT', quote: 'Le reseau Alumni est une communaute soudee et bienveillante.' },
+  { name: 'Amine Benali', role: 'CEO, TechStart', year: '2020', field: 'Entrepreneuriat', location: 'Paris, FR', quote: "H3E m'a donné les outils et le réseau pour lancer ma startup." },
+  { name: 'Sophie Martin', role: 'Product Manager, Google', year: '2019', field: 'Informatique', location: 'Dublin, IE', quote: "Les formations et le réseau Alumni m'ont ouvert les portes de la tech." },
+  { name: 'Karim El Fassi', role: 'Consultant Senior, McKinsey', year: '2018', field: 'Management', location: 'Casablanca, MA', quote: "L'excellence pédagogique de H3E est reconnue dans tout le monde professionnel." },
+  { name: 'Linda Chen', role: 'Data Scientist, Microsoft', year: '2021', field: 'Data Science', location: 'Seattle, US', quote: "La formation en IA m'a préparée aux défis réels de la data science." },
+  { name: 'Omar Diallo', role: 'CFO, FinCorp', year: '2017', field: 'Finance', location: 'Abidjan, CI', quote: 'Le diplôme H3E est un vrai tremplin pour une carrière internationale.' },
+  { name: 'Maria Rossi', role: 'Marketing Director, LVMH', year: '2019', field: 'Marketing', location: 'Milan, IT', quote: 'Le réseau Alumni est une communauté soudée et bienveillante.' },
 ];
 
 const benefits = [
   {
     icon: Users,
-    title: 'Reseau professionnel',
-    description: 'Connectez avec 8 500+ alumni dans 45 pays. Echangez opportunites, conseils et experiences.',
+    title: 'Réseau professionnel',
+    description: 'Connectez-vous avec 8 500+ alumni dans 45 pays. Échangez opportunités, conseils et expériences.',
   },
   {
     icon: Briefcase,
-    title: 'Offres d emploi exclusives',
-    description: 'Accedez a des offres d emploi et de stage partagees par nos alumni et entreprises partenaires.',
+    title: "Offres d'emploi exclusives",
+    description: "Accédez à des offres d'emploi et de stage partagées par nos alumni et entreprises partenaires.",
   },
   {
     icon: GraduationCap,
     title: 'Mentorat',
-    description: 'Devenez mentor ou trouvez un mentor. Partagez votre experience avec la nouvelle generation.',
+    description: 'Devenez mentor ou trouvez un mentor. Partagez votre expérience avec la nouvelle génération.',
   },
   {
     icon: Award,
-    title: 'Evenements Alumni',
-    description: 'Reunions, conferences et rencontres networking reservees aux membres du reseau.',
+    title: 'Événements Alumni',
+    description: 'Réunions, conférences et rencontres networking réservées aux membres du réseau.',
   },
 ];
 
@@ -49,8 +49,8 @@ export function AlumniPage() {
   return (
     <div>
       <PageHeader
-        title="Reseau Alumni"
-        subtitle="Rejoignez un reseau dynamique de plus de 8 500 anciens etudiants a travers le monde. Echangez, partagez et grandissez ensemble."
+        title="Réseau Alumni"
+        subtitle="Rejoignez un réseau dynamique de plus de 8 500 anciens étudiants à travers le monde. Échangez, partagez et grandissez ensemble."
       />
 
       {/* Benefits */}
@@ -59,7 +59,7 @@ export function AlumniPage() {
           <div className="mx-auto max-w-2xl text-center">
             <Badge variant="accent">Avantages</Badge>
             <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-foreground md:text-4xl">
-              Pourquoi rejoindre le reseau ?
+              Pourquoi rejoindre le réseau ?
             </h2>
           </div>
           <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2">
@@ -86,12 +86,12 @@ export function AlumniPage() {
       <section className="bg-muted/30 py-16 md:py-24">
         <div className="container-h3e">
           <div className="mx-auto max-w-2xl text-center">
-            <Badge variant="accent">Nos diplomes</Badge>
+            <Badge variant="accent">Nos diplômés</Badge>
             <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-foreground md:text-4xl">
               Alumni qui inspirent
             </h2>
             <p className="mt-4 text-lg text-muted-foreground">
-              Decouvrez le parcours d'anciens etudiants qui font la difference dans leur domaine.
+              Découvrez le parcours d'anciens étudiants qui font la différence dans leur domaine.
             </p>
           </div>
 
@@ -140,15 +140,15 @@ export function AlumniPage() {
             <div className="absolute -right-20 -top-20 h-60 w-60 rounded-full bg-primary-400/20 blur-3xl" />
             <div className="relative mx-auto max-w-2xl">
               <h2 className="font-display text-3xl font-bold tracking-tight text-white md:text-4xl">
-                Vous etes diplome H3E ?
+                Vous êtes diplômé H3E ?
               </h2>
               <p className="mt-4 text-lg text-white/80">
-                Rejoignez le reseau Alumni et restez connecte a votre communaute. C'est gratuit.
+                Rejoignez le réseau Alumni et restez connecté à votre communauté. C'est gratuit.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">
                 <Button asChild size="xl" variant="accent">
                   <Link to="/contact">
-                    Rejoindre le reseau
+                    Rejoindre le réseau
                     <ArrowRight className="h-5 w-5" />
                   </Link>
                 </Button>

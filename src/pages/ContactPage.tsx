@@ -15,7 +15,7 @@ import { SITE } from '@/lib/site';
 
 const contactInfo = [
   { icon: Mail, label: 'Email', value: SITE.email, href: `mailto:${SITE.email}` },
-  { icon: Phone, label: 'Telephone', value: SITE.phone, href: `tel:${SITE.phone}` },
+  { icon: Phone, label: 'Téléphone', value: SITE.phone, href: `tel:${SITE.phone}` },
   { icon: MapPin, label: 'Adresse', value: SITE.address, href: '#' },
   { icon: Clock, label: 'Horaires', value: 'Lun - Ven, 9h00 - 18h00', href: '#' },
 ];
@@ -40,7 +40,7 @@ export function ContactPage() {
     <div>
       <PageHeader
         title="Contact"
-        subtitle="Une question ? Un projet ? Nous sommes la pour vous repondre. N'hesitez pas a nous contacter."
+        subtitle="Une question ? Un projet ? Nous sommes là pour vous répondre. N'hésitez pas à nous contacter."
       />
 
       <section className="py-12 md:py-16">
@@ -49,10 +49,10 @@ export function ContactPage() {
             {/* Contact info */}
             <div>
               <h2 className="font-display text-2xl font-bold text-foreground md:text-3xl">
-                Nos coordonnees
+                Nos coordonnées
               </h2>
               <p className="mt-3 text-muted-foreground">
-                Nous sommes disponibles pour repondre a toutes vos questions. Choisissez
+                Nous sommes disponibles pour répondre à toutes vos questions. Choisissez
                 le canal qui vous convient le mieux.
               </p>
 
@@ -78,7 +78,7 @@ export function ContactPage() {
               <div className="mt-8 rounded-xl border border-border bg-muted/30 p-6">
                 <h3 className="font-semibold text-foreground">Suivez-nous</h3>
                 <p className="mt-1 text-sm text-muted-foreground">
-                  Restez connecte et informe de toutes nos actualites.
+                  Restez connecté et informé de toutes nos actualités.
                 </p>
                 <div className="mt-4 flex gap-3">
                   {['Facebook', 'Instagram', 'LinkedIn', 'Twitter', 'YouTube'].map((social) => (
@@ -101,13 +101,13 @@ export function ContactPage() {
                   Envoyez-nous un message
                 </h2>
                 <p className="mt-2 text-sm text-muted-foreground">
-                  Remplissez ce formulaire et nous vous repondrons dans les plus brefs delais.
+                  Remplissez ce formulaire et nous vous répondrons dans les plus brefs délais.
                 </p>
 
                 {submitted && (
                   <div className="mt-4 flex items-center gap-3 rounded-lg border border-green-200 bg-green-50 p-4 text-sm text-green-700 animate-fade-in">
                     <CheckCircle className="h-5 w-5 shrink-0" />
-                    Votre message a ete envoye avec succes. Nous vous repondrons bientot.
+                    Votre message a été envoyé avec succès. Nous vous répondrons bientôt.
                   </div>
                 )}
 

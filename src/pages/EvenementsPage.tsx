@@ -30,6 +30,16 @@ interface EventItem {
   status: 'upcoming' | 'past';
 }
 
+const categoryLabels: Record<string, string> = {
+  Conference: 'Conférence',
+  Atelier: 'Atelier',
+  Webinaire: 'Webinaire',
+  Hackathon: 'Hackathon',
+  Rencontre: 'Rencontre',
+  Forum: 'Forum',
+  Ceremonie: 'Cérémonie',
+};
+
 const categoryColors: Record<string, string> = {
   Conference: 'default',
   Atelier: 'accent',
@@ -55,8 +65,8 @@ export function EvenementsPage() {
   return (
     <div>
       <PageHeader
-        title="Evenements"
-        subtitle="Conferences, webinaires, ateliers et hackathons. Participez aux evenements H3E et enrichissez votre parcours."
+        title="Événements"
+        subtitle="Conférences, webinaires, ateliers et hackathons. Participez aux événements H3E et enrichissez votre parcours."
       />
 
       <section className="border-b border-border bg-background py-4">
@@ -73,7 +83,7 @@ export function EvenementsPage() {
                     : 'text-muted-foreground hover:bg-muted'
                 )}
               >
-                {t === 'upcoming' ? 'A venir' : 'Passes'}
+                {t === 'upcoming' ? 'À venir' : 'Passés'}
               </button>
             ))}
           </div>
@@ -88,7 +98,7 @@ export function EvenementsPage() {
               <div className="grid md:grid-cols-2">
                 <div className="gradient-hero p-8 md:p-10">
                   <Badge className="border-white/20 bg-white/10 text-white backdrop-blur">
-                    A la une
+                    À la une
                   </Badge>
                   <h2 className="mt-4 font-display text-2xl font-bold text-white md:text-3xl">
                     {filtered[0].title}
@@ -151,14 +161,14 @@ export function EvenementsPage() {
             </div>
           ) : error ? (
             <div className="rounded-xl border border-destructive/30 bg-destructive/10 py-16 text-center">
-              <p className="text-lg font-medium text-destructive">Impossible de charger les evenements</p>
-              <p className="mt-1 text-sm text-muted-foreground">Veuillez reessayer plus tard.</p>
+              <p className="text-lg font-medium text-destructive">Impossible de charger les événements</p>
+              <p className="mt-1 text-sm text-muted-foreground">Veuillez réessayer plus tard.</p>
             </div>
           ) : filtered.length === 0 ? (
             <div className="rounded-xl border border-dashed border-border py-20 text-center">
               <Calendar className="mx-auto mb-4 h-12 w-12 text-muted-foreground/50" />
               <p className="text-lg font-medium text-foreground">
-                {tab === 'upcoming' ? 'Aucun evenement a venir' : 'Aucun evenement passe'}
+                {tab === 'upcoming' ? 'Aucun événement à venir' : 'Aucun événement passé'}
               </p>
             </div>
           ) : (
@@ -168,7 +178,7 @@ export function EvenementsPage() {
                 <CardContent className="flex flex-1 flex-col pt-6">
                   <div className="mb-3 flex items-center justify-between">
                     <Badge variant={categoryColors[event.category] as 'default' | 'accent' | 'secondary' | 'warning' | 'success' | 'destructive'}>
-                      {event.category}
+                      {categoryLabels[event.category] ?? event.category}
                     </Badge>
                     {event.is_online ? (
                       <Badge variant="outline">
@@ -178,7 +188,7 @@ export function EvenementsPage() {
                     ) : (
                       <Badge variant="outline">
                         <MapPin className="h-3 w-3" />
-                        Presentiel
+                        Présentiel
                       </Badge>
                     )}
                   </div>
@@ -213,7 +223,7 @@ export function EvenementsPage() {
                         </Link>
                       </Button>
                     ) : (
-                      <span className="text-xs text-muted-foreground">Termine</span>
+                      <span className="text-xs text-muted-foreground">Terminé</span>
                     )}
                   </div>
                 </CardContent>

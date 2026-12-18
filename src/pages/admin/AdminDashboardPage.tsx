@@ -29,6 +29,13 @@ type TableKey =
   | 'donation_tiers'
   | 'banner_videos';
 
+const levelLabels: Record<string, string> = {
+  Debutant: 'Débutant',
+  Intermediaire: 'Intermédiaire',
+  Avance: 'Avancé',
+  Expert: 'Expert',
+};
+
 interface EntityTab {
   key: TableKey;
   label: string;
@@ -50,52 +57,54 @@ const TABS: EntityTab[] = [
         label: 'Photo illustrative',
         type: 'file',
         accept: 'image/jpeg,image/png,image/webp',
-        help: "Formats acceptes : JPG, PNG ou WebP. Taille maximale : 5 Mo. Laissez vide lors d une modification pour conserver la photo actuelle.",
+        help: "Formats acceptés : JPG, PNG ou WebP. Taille maximale : 5 Mo. Laissez vide lors d'une modification pour conserver la photo actuelle.",
       },
       { name: 'description', label: 'Description', type: 'textarea', required: true },
-      { name: 'category', label: 'Categorie', type: 'text', required: true },
+      { name: 'category', label: 'Catégorie', type: 'text', required: true },
       {
         name: 'level',
         label: 'Niveau',
         type: 'select',
         options: ['Debutant', 'Intermediaire', 'Avance', 'Expert'],
+        optionLabels: levelLabels,
       },
-      { name: 'duration', label: 'Duree', type: 'text' },
-      { name: 'students', label: 'Nombre d etudiants', type: 'number' },
+      { name: 'duration', label: 'Durée', type: 'text' },
+      { name: 'students', label: "Nombre d'étudiants", type: 'number' },
       { name: 'rating', label: 'Note (0-5)', type: 'number' },
       { name: 'price', label: 'Prix (ex: Gratuit, 299 EUR)', type: 'text' },
       { name: 'instructor', label: 'Formateur', type: 'text' },
       { name: 'featured', label: 'Mettre en avant', type: 'checkbox' },
-      { name: 'position', label: 'Ordre d affichage', type: 'number' },
+      { name: 'position', label: "Ordre d'affichage", type: 'number' },
     ],
     display: (row) => ({
       title: String(row.title ?? ''),
       subtitle: `${row.category ?? ''} - ${row.instructor ?? ''} - ${row.duration ?? ''}`,
-      badges: [String(row.level ?? ''), String(row.price ?? '')],
+      badges: [levelLabels[String(row.level ?? '')] ?? String(row.level ?? ''), String(row.price ?? '')],
     }),
     image: (row) => (typeof row.image_url === 'string' && row.image_url ? row.image_url : null),
   },
   {
     key: 'events',
-    label: 'Evenements',
+    label: 'Événements',
     icon: Calendar,
     fields: [
       { name: 'title', label: 'Titre', type: 'text', required: true },
       { name: 'description', label: 'Description', type: 'textarea', required: true },
       { name: 'event_date', label: 'Date', type: 'date', required: true },
-      { name: 'time_label', label: 'Horaires (ex: 14:00 - 16:00)', type: 'text' },
+      { name: 'time_label', label: 'Horaires (ex. : 14:00 - 16:00)', type: 'text' },
       { name: 'location', label: 'Lieu', type: 'text' },
       { name: 'is_online', label: 'En ligne', type: 'checkbox' },
       { name: 'attendees', label: 'Inscrits', type: 'number' },
       { name: 'max_attendees', label: 'Places', type: 'number' },
-      { name: 'category', label: 'Categorie', type: 'text' },
+      { name: 'category', label: 'Catégorie', type: 'text' },
       {
         name: 'status',
         label: 'Statut',
         type: 'select',
         options: ['upcoming', 'past'],
+        optionLabels: { upcoming: 'À venir', past: 'Passés' },
       },
-      { name: 'position', label: 'Ordre d affichage', type: 'number' },
+      { name: 'position', label: "Ordre d'affichage", type: 'number' },
     ],
     display: (row) => ({
       title: String(row.title ?? ''),
@@ -116,8 +125,9 @@ const TABS: EntityTab[] = [
         label: 'Type',
         type: 'select',
         options: ['Entreprise', 'Institution', 'Laboratoire', 'Universite'],
+        optionLabels: { Universite: 'Université' },
       },
-      { name: 'position', label: 'Ordre d affichage', type: 'number' },
+      { name: 'position', label: "Ordre d'affichage", type: 'number' },
     ],
     display: (row) => ({
       title: String(row.name ?? ''),
@@ -131,13 +141,13 @@ const TABS: EntityTab[] = [
     icon: Users,
     fields: [
       { name: 'name', label: 'Nom complet', type: 'text', required: true },
-      { name: 'role', label: 'Metier / poste', type: 'text' },
-      { name: 'promo_year', label: 'Annee de promotion', type: 'text' },
+      { name: 'role', label: 'Métier / poste', type: 'text' },
+      { name: 'promo_year', label: 'Année de promotion', type: 'text' },
       { name: 'field', label: 'Domaine', type: 'text' },
       { name: 'location', label: 'Localisation', type: 'text' },
       { name: 'quote', label: 'Citation', type: 'textarea' },
       { name: 'linkedin_url', label: 'Lien LinkedIn', type: 'text' },
-      { name: 'position', label: 'Ordre d affichage', type: 'number' },
+      { name: 'position', label: "Ordre d'affichage", type: 'number' },
     ],
     display: (row) => ({
       title: String(row.name ?? ''),
@@ -147,7 +157,7 @@ const TABS: EntityTab[] = [
   },
   {
     key: 'banner_videos',
-    label: 'Vidéo du banner',
+    label: 'Vidéo de la bannière',
     icon: Video,
     fields: [
       { name: 'title', label: 'Nom de la vidéo', type: 'text', required: true },
@@ -156,16 +166,16 @@ const TABS: EntityTab[] = [
         label: 'Fichier vidéo',
         type: 'file',
         accept: 'video/mp4,video/webm',
-        help: 'Formats acceptés : MP4 ou WebM. Taille maximale : 100 Mo. Laissez vide lors d une modification pour conserver la vidéo actuelle.',
+        help: "Formats acceptés : MP4 ou WebM. Taille maximale : 100 Mo. Laissez vide lors d'une modification pour conserver la vidéo actuelle.",
       },
-      { name: 'poster_url', label: 'URL de l image de couverture (optionnelle)', type: 'text' },
-      { name: 'is_active', label: 'Afficher sur le banner', type: 'checkbox' },
-      { name: 'position', label: 'Ordre d affichage', type: 'number' },
+      { name: 'poster_url', label: "URL de l'image de couverture (optionnelle)", type: 'text' },
+      { name: 'is_active', label: 'Afficher sur la bannière', type: 'checkbox' },
+      { name: 'position', label: "Ordre d'affichage", type: 'number' },
     ],
     display: (row) => ({
       title: String(row.title ?? ''),
       subtitle: String(row.video_url ?? ''),
-      badges: [row.is_active === true ? 'Active' : 'Desactivee'],
+      badges: [row.is_active === true ? 'Active' : 'Désactivée'],
     }),
   },
   {
@@ -175,11 +185,11 @@ const TABS: EntityTab[] = [
     fields: [
       { name: 'name', label: 'Nom du niveau', type: 'text', required: true },
       { name: 'amount_label', label: 'Montant (ex: 50 EUR)', type: 'text' },
-      { name: 'period_label', label: 'Periode (ex: / mois)', type: 'text' },
+      { name: 'period_label', label: 'Période (ex. : / mois)', type: 'text' },
       { name: 'description', label: 'Description', type: 'textarea' },
       { name: 'features', label: 'Avantages (une ligne par avantage)', type: 'list' },
       { name: 'popular', label: 'Mettre en avant (Le plus choisi)', type: 'checkbox' },
-      { name: 'position', label: 'Ordre d affichage', type: 'number' },
+      { name: 'position', label: "Ordre d'affichage", type: 'number' },
     ],
     display: (row) => ({
       title: String(row.name ?? ''),
@@ -210,7 +220,7 @@ export function AdminDashboardPage() {
       .order('position', { ascending: true })
       .order('created_at', { ascending: true });
     if (error) {
-      setLoadError("Impossible de charger les donnees. Verifiez votre connexion.");
+      setLoadError("Impossible de charger les données. Vérifiez votre connexion.");
       setRows([]);
     } else {
       setRows((data as Record<string, unknown>[]) ?? []);
@@ -241,7 +251,7 @@ export function AdminDashboardPage() {
 
   const uploadCourseImage = async (file: File) => {
     if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 5 * 1024 * 1024) {
-      return { path: '', url: '', error: "L'image doit etre un fichier JPG, PNG ou WebP de 5 Mo maximum." };
+      return { path: '', url: '', error: "L'image doit être un fichier JPG, PNG ou WebP de 5 Mo maximum." };
     }
 
     const extension = file.type === 'image/png' ? 'png' : file.type === 'image/webp' ? 'webp' : 'jpg';
@@ -252,7 +262,7 @@ export function AdminDashboardPage() {
       upsert: false,
     });
     if (error) {
-      return { path: '', url: '', error: "L'import de la photo a echoue. Verifiez le fichier et reessayez." };
+      return { path: '', url: '', error: "L'import de la photo a échoué. Vérifiez le fichier et réessayez." };
     }
 
     const { data } = supabase.storage.from('site-media').getPublicUrl(path);
@@ -323,7 +333,7 @@ export function AdminDashboardPage() {
     if (tab.key === 'banner_videos') {
       const file = values.video_file;
       if (!(file instanceof File)) {
-        setFormError('Sélectionnez un fichier vidéo MP4 ou WebM avant d enregistrer.');
+        setFormError("Sélectionnez un fichier vidéo MP4 ou WebM avant d'enregistrer.");
         setSubmitting(false);
         return;
       }
@@ -337,7 +347,7 @@ export function AdminDashboardPage() {
       payload = { ...payload, video_url: uploaded.url };
       if (payload.is_active === true && !(await deactivateOtherVideos())) {
         await supabase.storage.from('site-media').remove([uploadedPath]);
-        setFormError('Impossible d activer cette vidéo pour le moment.');
+        setFormError("Impossible d'activer cette vidéo pour le moment.");
         setSubmitting(false);
         return;
       }
@@ -346,7 +356,7 @@ export function AdminDashboardPage() {
     const { error } = await supabase.from(tab.key).insert(payload);
     if (error) {
       if (uploadedPath) await supabase.storage.from('site-media').remove([uploadedPath]);
-      setFormError("L'enregistrement a echoue. Verifiez que vous etes connecte en tant qu'administrateur.");
+      setFormError("L'enregistrement a échoué. Vérifiez que vous êtes connecté en tant qu'administrateur.");
       setSubmitting(false);
       return;
     }
@@ -389,7 +399,7 @@ export function AdminDashboardPage() {
       }
       if (payload.is_active === true && !(await deactivateOtherVideos(editing.id as string))) {
         if (uploadedPath) await supabase.storage.from('site-media').remove([uploadedPath]);
-        setFormError('Impossible d activer cette vidéo pour le moment.');
+        setFormError("Impossible d'activer cette vidéo pour le moment.");
         setSubmitting(false);
         return;
       }
@@ -398,7 +408,7 @@ export function AdminDashboardPage() {
     const { error } = await supabase.from(tab.key).update(payload).eq('id', editing.id as string);
     if (error) {
       if (uploadedPath) await supabase.storage.from('site-media').remove([uploadedPath]);
-      setFormError("La modification a echoue. Verifiez que vous etes connecte en tant qu'administrateur.");
+      setFormError("La modification a échoué. Vérifiez que vous êtes connecté en tant qu'administrateur.");
       setSubmitting(false);
       return;
     }
@@ -409,11 +419,11 @@ export function AdminDashboardPage() {
   };
 
   const handleDelete = async (row: Record<string, unknown>) => {
-    const confirmed = window.confirm('Supprimer cet element definitivement ?');
+    const confirmed = window.confirm('Supprimer cet élément définitivement ?');
     if (!confirmed) return;
     const { error } = await supabase.from(tab.key).delete().eq('id', row.id as string);
     if (error) {
-      setLoadError('La suppression a echoue.');
+      setLoadError('La suppression a échoué.');
       return;
     }
     if (tab.key === 'banner_videos' && typeof row.video_url === 'string') {
@@ -436,7 +446,7 @@ export function AdminDashboardPage() {
               Administration
             </h1>
             <p className="mt-1 text-sm text-muted-foreground">
-              Gerer le contenu des sections du site.
+              Gérer le contenu des sections du site.
             </p>
           </div>
           <Button
@@ -447,7 +457,7 @@ export function AdminDashboardPage() {
             }}
           >
             <LogOut className="h-4 w-4" />
-            Deconnexion
+            Déconnexion
           </Button>
         </div>
 
@@ -499,9 +509,9 @@ export function AdminDashboardPage() {
             </p>
           ) : rows.length === 0 ? (
             <div className="rounded-xl border border-dashed border-border py-16 text-center">
-              <p className="text-lg font-medium text-foreground">Aucun element</p>
+              <p className="text-lg font-medium text-foreground">Aucun élément</p>
               <p className="mt-1 text-sm text-muted-foreground">
-                Utilisez le bouton « Ajouter » pour creer le premier.
+                Utilisez le bouton « Ajouter » pour créer le premier.
               </p>
             </div>
           ) : (

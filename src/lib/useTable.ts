@@ -18,7 +18,7 @@ export function useTable<T>(table: string, orderBy: Record<string, boolean> = { 
     query.then(({ data: rows, error: err }) => {
       if (!active) return;
       if (err) {
-        setError('Impossible de charger les donnees.');
+        setError('Impossible de charger les données.');
         setData([]);
       } else {
         setData((rows as T[]) ?? []);
@@ -37,7 +37,7 @@ export function useTable<T>(table: string, orderBy: Record<string, boolean> = { 
 }
 
 export function formatDateLabel(dateStr: string): string {
-  const months = ['Jan', 'Fev', 'Mar', 'Avr', 'Mai', 'Jun', 'Jul', 'Aou', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const months = ['Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Juin', 'Juil.', 'Août', 'Sep', 'Oct', 'Nov', 'Déc'];
   const [year, month, day] = dateStr.split('-');
   const idx = Number(month) - 1;
   return `${Number(day)} ${months[idx] ?? month} ${year}`;

@@ -31,9 +31,9 @@ interface DonationTier {
 }
 
 const impact = [
-  { icon: Users, value: '500+', label: 'Bourses financees', description: 'Etudiants qui ont beneficie d une bourse grace aux dons.' },
-  { icon: BookOpen, value: '30+', label: 'Formations creees', description: 'Nouvelles formations developpees grace aux contributions.' },
-  { icon: GraduationCap, value: '120+', label: 'Diplomes aides', description: 'Etudiants accompagnes jusqu a l obtention de leur diplome.' },
+  { icon: Users, value: '500+', label: 'Bourses financées', description: "Étudiants qui ont bénéficié d'une bourse grâce aux dons." },
+  { icon: BookOpen, value: '30+', label: 'Formations créées', description: 'Nouvelles formations développées grâce aux contributions.' },
+  { icon: GraduationCap, value: '120+', label: 'Diplômés aidés', description: "Étudiants accompagnés jusqu'à l'obtention de leur diplôme." },
 ];
 
 export function DonateurPage() {
@@ -45,7 +45,7 @@ export function DonateurPage() {
     <div>
       <PageHeader
         title="Faire un don"
-        subtitle="Soutenez l'excellence educative. Votre contribution finance des bourses, des formations et l'avenir de milliers d'etudiants."
+        subtitle="Soutenez l'excellence éducative. Votre contribution finance des bourses, des formations et l'avenir de milliers d'étudiants."
       />
 
       {/* Impact */}
@@ -54,10 +54,10 @@ export function DonateurPage() {
           <div className="mx-auto max-w-2xl text-center">
             <Badge variant="accent">Notre impact</Badge>
             <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-foreground md:text-4xl">
-              Votre don, un impact reel
+              Votre don, un impact réel
             </h2>
             <p className="mt-4 text-lg text-muted-foreground">
-              Grace a la generosite de nos donateurs, nous avons pu changer des vies.
+              Grâce à la générosité de nos donateurs, nous avons pu changer des vies.
             </p>
           </div>
 
@@ -97,7 +97,7 @@ export function DonateurPage() {
           ) : error ? (
             <div className="rounded-xl border border-destructive/30 bg-destructive/10 py-16 text-center">
               <p className="text-lg font-medium text-destructive">Impossible de charger les niveaux de don</p>
-              <p className="mt-1 text-sm text-muted-foreground">Veuillez reessayer plus tard.</p>
+              <p className="mt-1 text-sm text-muted-foreground">Veuillez réessayer plus tard.</p>
             </div>
           ) : (
           <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
@@ -157,11 +157,11 @@ export function DonateurPage() {
             <div>
               <Badge variant="accent">Don unique</Badge>
               <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-foreground md:text-4xl">
-                Preferez un don ponctuel ?
+                Préférez un don ponctuel ?
               </h2>
               <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
                 Chaque contribution compte. Choisissez le montant qui vous convient
-                et faites la difference des aujourd hui.
+                et faites la différence dès aujourd'hui.
               </p>
               <div className="mt-6 flex flex-wrap gap-2">
                 {[20, 50, 100, 250, 500].map((amt) => (
@@ -197,9 +197,9 @@ export function DonateurPage() {
 
             <div className="space-y-4">
               {[
-                { icon: Shield, title: 'Transparence totale', description: 'Chaque euro est trace et publie dans notre rapport annuel.' },
-                { icon: TrendingUp, title: 'Impact mesure', description: 'Nous suivons l impact reel de chaque don sur la vie des etudiants.' },
-                { icon: Heart, title: 'Deductibilite fiscale', description: 'Votre don est deductible a 66% de vos impots (receipt fourni).' },
+                { icon: Shield, title: 'Transparence totale', description: 'Chaque euro est tracé et publié dans notre rapport annuel.' },
+                { icon: TrendingUp, title: 'Impact mesuré', description: "Nous suivons l'impact réel de chaque don sur la vie des étudiants." },
+                { icon: Heart, title: 'Déductibilité fiscale', description: 'Votre don est déductible à 66 % de vos impôts (reçu fourni).' },
               ].map((item) => (
                 <div key={item.title} className="flex gap-4 rounded-xl border border-border bg-card p-5">
                   <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-accent/10">

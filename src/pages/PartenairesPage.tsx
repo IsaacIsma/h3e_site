@@ -26,17 +26,17 @@ export function PartenairesPage() {
   const { data: partners, loading, error } = useTable<Partner>('partners');
 
   const benefits = [
-  { icon: Briefcase, title: 'Stages & emplois', description: 'Nos partenaires offrent des stages et des opportunites d emploi exclusives a nos etudiants.' },
-  { icon: Handshake, title: 'Projets collaboratifs', description: 'Travaillez sur des projets reels proposes par nos entreprises partenaires.' },
+  { icon: Briefcase, title: 'Stages & emplois', description: "Nos partenaires offrent des stages et des opportunités d'emploi exclusives à nos étudiants." },
+  { icon: Handshake, title: 'Projets collaboratifs', description: 'Travaillez sur des projets réels proposés par nos entreprises partenaires.' },
   { icon: Award, title: 'Certifications reconnues', description: 'Les certifications H3E sont reconnues par nos partenaires, un atout pour votre CV.' },
-  { icon: Globe, title: 'Reseau international', description: 'Accedez a un reseau d entreprises et d institutions dans plus de 45 pays.' },
+  { icon: Globe, title: 'Réseau international', description: "Accédez à un réseau d'entreprises et d'institutions dans plus de 45 pays." },
 ];
 
   return (
     <div>
       <PageHeader
         title="Partenaires"
-        subtitle="Entreprises, institutions et laboratoires de recherche qui s'engagent a nos cotes pour l'excellence educative."
+        subtitle="Entreprises, institutions et laboratoires de recherche qui s'engagent à nos côtés pour l'excellence éducative."
       />
 
       {/* Benefits */}
@@ -85,7 +85,7 @@ export function PartenairesPage() {
           ) : error ? (
             <div className="rounded-xl border border-destructive/30 bg-destructive/10 py-16 text-center">
               <p className="text-lg font-medium text-destructive">Impossible de charger les partenaires</p>
-              <p className="mt-1 text-sm text-muted-foreground">Veuillez reessayer plus tard.</p>
+              <p className="mt-1 text-sm text-muted-foreground">Veuillez réessayer plus tard.</p>
             </div>
           ) : (
           <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -122,19 +122,19 @@ export function PartenairesPage() {
             <div>
               <Badge variant="accent">Devenir partenaire</Badge>
               <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-foreground md:text-4xl">
-                Associez votre entreprise a l'excellence H3E
+                Associez votre entreprise à l'excellence H3E
               </h2>
               <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
-                Rejoignez notre reseau de partenaires et beneficiez d un acces direct
-                a nos talents, a nos projets collaboratifs et a notre communaute educative.
+                Rejoignez notre réseau de partenaires et bénéficiez d'un accès direct
+                à nos talents, à nos projets collaboratifs et à notre communauté éducative.
               </p>
               <ul className="mt-6 space-y-3">
                 {[
-                  'Acces au vivier de talents H3E',
-                  'Visibilite aupres de 15 000+ etudiants',
+                  'Accès au vivier de talents H3E',
+                  'Visibilité auprès de 15 000+ étudiants',
                   'Projets de recherche collaboratifs',
-                  'Recrutement simplifie et cible',
-                  'Presence a nos forums et evenements',
+                  'Recrutement simplifié et ciblé',
+                  'Présence à nos forums et événements',
                 ].map((item) => (
                   <li key={item} className="flex items-center gap-3 text-sm text-foreground">
                     <div className="flex h-5 w-5 items-center justify-center rounded-full bg-primary/10">
@@ -155,7 +155,7 @@ export function PartenairesPage() {
             <div className="grid grid-cols-2 gap-4">
               {[
                 { value: '50+', label: 'Entreprises partenaires', icon: Building2 },
-                { value: '15 000+', label: 'Etudiants exposes', icon: Briefcase },
+                { value: '15 000+', label: 'Étudiants exposés', icon: Briefcase },
                 { value: '45+', label: 'Pays couverts', icon: Globe },
                 { value: '500+', label: 'Stages / an', icon: Handshake },
               ].map((stat) => (

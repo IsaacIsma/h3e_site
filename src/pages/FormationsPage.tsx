@@ -34,6 +34,12 @@ interface Course {
 
 const categories = ['Tous', 'Management', 'Informatique', 'Marketing', 'Finance', 'Soft Skills', 'Droit', 'Langues'];
 const levels = ['Tous niveaux', 'Debutant', 'Intermediaire', 'Avance', 'Expert'];
+const levelLabels: Record<Course['level'], string> = {
+  Debutant: 'Débutant',
+  Intermediaire: 'Intermédiaire',
+  Avance: 'Avancé',
+  Expert: 'Expert',
+};
 
 const levelColors: Record<Course['level'], string> = {
   Debutant: 'success',
@@ -68,7 +74,7 @@ export function FormationsPage() {
     <div>
       <PageHeader
         title="Formations"
-        subtitle="Plus de 120 formations certifiantes dans tous les domaines. Trouvez celle qui correspond a vos ambitions."
+        subtitle="Plus de 120 formations certifiantes dans tous les domaines. Trouvez celle qui correspond à vos ambitions."
       />
 
       {/* Filters */}
@@ -115,7 +121,7 @@ export function FormationsPage() {
                     : 'border border-border bg-background text-muted-foreground hover:bg-muted'
                 )}
               >
-                {lvl}
+                {lvl === 'Tous niveaux' ? lvl : levelLabels[lvl as Course['level']]}
               </button>
             ))}
           </div>
@@ -127,7 +133,7 @@ export function FormationsPage() {
         <div className="container-h3e">
           <div className="mb-6 flex items-center justify-between">
             <p className="text-sm text-muted-foreground">
-              {filtered.length} formation{filtered.length > 1 ? 's' : ''} trouvee{filtered.length > 1 ? 's' : ''}
+              {filtered.length} formation{filtered.length > 1 ? 's' : ''} trouvée{filtered.length > 1 ? 's' : ''}
             </p>
           </div>
 
@@ -140,14 +146,14 @@ export function FormationsPage() {
           ) : error ? (
             <div className="rounded-xl border border-destructive/30 bg-destructive/10 py-16 text-center">
               <p className="text-lg font-medium text-destructive">Impossible de charger les formations</p>
-              <p className="mt-1 text-sm text-muted-foreground">Veuillez reessayer plus tard.</p>
+              <p className="mt-1 text-sm text-muted-foreground">Veuillez réessayer plus tard.</p>
             </div>
           ) : filtered.length === 0 ? (
             <div className="rounded-xl border border-dashed border-border py-20 text-center">
               <Search className="mx-auto mb-4 h-12 w-12 text-muted-foreground/50" />
-              <p className="text-lg font-medium text-foreground">Aucune formation trouvee</p>
+              <p className="text-lg font-medium text-foreground">Aucune formation trouvée</p>
               <p className="mt-1 text-sm text-muted-foreground">
-                Essayez de modifier vos criteres de recherche.
+                Essayez de modifier vos critères de recherche.
               </p>
             </div>
           ) : (
@@ -170,7 +176,7 @@ export function FormationsPage() {
                     <div className="flex items-center justify-between">
                       <Badge variant="outline">{course.category}</Badge>
                       <Badge variant={levelColors[course.level] as 'success' | 'default' | 'warning' | 'destructive'}>
-                        {course.level}
+                        {levelLabels[course.level]}
                       </Badge>
                     </div>
                     <CardTitle className="text-lg leading-snug">{course.title}</CardTitle>
@@ -223,17 +229,17 @@ export function FormationsPage() {
                 Certifications reconnues
               </Badge>
               <h2 className="mt-4 font-display text-2xl font-bold text-foreground md:text-3xl">
-                Obtenez un certificat a la fin de chaque formation
+                Obtenez un certificat à la fin de chaque formation
               </h2>
               <p className="mt-3 text-muted-foreground">
                 Nos certificats sont reconnus par les entreprises et institutions partenaires.
-                Ils attestent de vos competences et valorisent votre profil professionnel.
+                Ils attestent de vos compétences et valorisent votre profil professionnel.
               </p>
             </div>
             <div className="grid grid-cols-3 gap-4">
               {[
                 { value: '80+', label: 'Certificats' },
-                { value: '92%', label: 'Taux de reussite' },
+                { value: '92%', label: 'Taux de réussite' },
                 { value: '45+', label: 'Pays reconnus' },
               ].map((stat) => (
                 <div key={stat.label} className="rounded-xl border border-border bg-card p-5 text-center">
