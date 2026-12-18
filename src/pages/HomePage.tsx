@@ -102,6 +102,7 @@ export function HomePage() {
             muted
             loop
             playsInline
+            disablePictureInPicture
             preload="metadata"
             aria-hidden="true"
           />
