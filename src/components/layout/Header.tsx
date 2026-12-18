@@ -108,7 +108,7 @@ export function Header() {
               </NavLink>
             ))}
             <a
-              href="https://eductaionh3e.com"
+              href="https://educationh3e.com"
               target="_blank"
               rel="noopener noreferrer"
               className="ml-2 inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-fuchsia-500 px-3 py-2.5 text-[13px] font-bold uppercase tracking-wide text-slate-950 shadow-lg shadow-fuchsia-950/20 transition-all hover:-translate-y-0.5 hover:bg-fuchsia-400 hover:shadow-fuchsia-950/30"
@@ -138,7 +138,7 @@ export function Header() {
             </NavLink>
           ))}
           <a
-            href="https://eductaionh3e.com"
+            href="https://educationh3e.com"
             target="_blank"
             rel="noopener noreferrer"
             className="mt-3 inline-flex items-center justify-center gap-2 rounded-lg bg-fuchsia-500 px-4 py-3 text-base font-bold uppercase tracking-wide text-slate-950 shadow-lg shadow-fuchsia-950/20 transition-all hover:bg-fuchsia-400"
