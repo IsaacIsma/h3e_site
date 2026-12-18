@@ -12,12 +12,13 @@
 - French-language UI throughout.
 - Premium, production-quality feel — not cookie-cutter.
 - Educational, trustworthy, community-oriented.
+- Assistant responds in French when user writes in French.
 
 ## Visual design & UX direction
 
-- Palette: vivid purple (top bar, buttons, gradients, active links), petrol blue (nav/header background), white text/links; magenta as high-contrast accent for special CTAs.
+- Palette: vivid purple (top bar, buttons, gradients, active links), petrol blue (nav/header background), white text/links; magenta used as high-contrast accent for special CTAs.
 - Typography: Poppins (headings) + Inter (body); 8px spacing system.
-- Header: purple top contact bar (contact info + social links), petrol blue main nav with white logo/links, responsive mobile menu. Nav order ends with FAQ followed by a visually distinct LMS button (magenta, icon, differs from standard links) in desktop and mobile menus; opens in a new tab.
+- Header: purple top contact bar (contact info + social links), petrol blue main nav with white logo/links, responsive mobile menu. Nav order ends with FAQ followed by a visually distinct LMS button (magenta, icon, differs from standard links) in both desktop and mobile menus; opens in a new tab.
 - Footer uses official logo image (same as header), no text/monogram mark; no tagline.
 - Home banner: video-only hero — all overlay text intentionally removed. Video fills a fixed responsive-height container (420px mobile / 520px tablet / 640px desktop) using `object-cover` to prevent overflow/horizontal scroll.
 - Motion: animated gradients, hover animations, fade-in transitions; image cards use subtle zoom-on-hover.
@@ -33,12 +34,13 @@
 - RLS: public read, write restricted to whitelisted admin accounts.
 - Supabase Storage: single public-read/admin-write bucket. `banner-videos/` for hero video (MP4/WebM, ~100 MB max, enable/disable with storage cleanup). `courses/` for formation images (JPG/PNG/WebP, 5 Mo max): upload on create, replace on edit (old file auto-deleted), removed on delete; image preview in admin form and admin list.
 - Public pages (Formations, Evenements, Partenaires, Marketplace, Donateur) and home "Formations populaires" read from database; shared data-fetch utility. Formation photos shown on public cards and home; gradient fallback when no image.
-- LMS is an external link (`https://educationh3e.com` — confirmed by user) styled as a standalone CTA, intentionally unlike other nav items.
+- LMS is an external link (`https://eductaionh3e.com`) styled as a standalone CTA, intentionally unlike other nav items.
 - No extra UI/icon packages beyond defaults.
 
 ## Open questions & assumptions
 
-- Admin first-time password setup flow: auto-created account confirmation pending user feedback.
+- Admin must complete first-time password setup via the login page; auto-created account confirmation pending user feedback.
+- LMS URL spelling as provided (`eductaionh3e.com` — likely typo for "educationh3e.com") to confirm with user.
 - Marketplace cart persistence and checkout flow not specified.
 - Contact form still front-end only; needs backend for message storage.
 - Donation payment integration (provider, currency) not chosen.
