@@ -4,7 +4,7 @@ export const SITE = {
   tagline: "L'excellence educative a portee de clic",
   description:
     "H3E est une plateforme e-learning dediee a l'excellence educative. Accedez a des formations de qualite, une bibliotheque de ressources, des evenements, un reseau d'alumni et plus encore.",
-  email: "support@educationh3e.com",
+  email: "h3e.bilacademy@gmail.com",
   phone: "+226 61 83 64 64",
   address: "01 BP 2113 Ouaga CNT",
   social: {
