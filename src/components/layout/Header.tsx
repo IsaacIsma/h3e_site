@@ -108,7 +108,7 @@ export function Header() {
               </NavLink>
             ))}
             <a
-              href="https://educationh3e.com"
+              href="https://educationh3e.com/lms"
               target="_blank"
               rel="noopener noreferrer"
               title="Accéder à la plateforme"
@@ -139,7 +139,7 @@ export function Header() {
             </NavLink>
           ))}
           <a
-            href="https://educationh3e.com"
+            href="https://educationh3e.com/lms"
             target="_blank"
             rel="noopener noreferrer"
             title="Accéder à la plateforme"
