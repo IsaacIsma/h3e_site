@@ -17,7 +17,7 @@
 
 - Palette: vivid purple (top bar, buttons, gradients, active links), petrol blue (nav/header background), white text/links; magenta as high-contrast accent for special CTAs.
 - Typography: Poppins (headings) + Inter (body); 8px spacing system.
-- Header: purple top contact bar, petrol blue main nav, responsive mobile menu. Nav ends with FAQ followed by a visually distinct LMS button (magenta, icon) in desktop and mobile menus; opens in a new tab.
+- Header: purple top contact bar, petrol blue main nav, responsive mobile menu. Nav ends with FAQ followed by a visually distinct LMS button (magenta, icon, tooltip « Accéder à la plateforme ») in desktop and mobile menus; opens in a new tab.
 - Footer uses official logo image (same as header), no text/monogram mark; no tagline.
 - Home banner: video-only hero — all overlay text intentionally removed. Fixed responsive-height container (420/520/640px) with `object-cover` to prevent overflow.
 - Motion: animated gradients, hover animations, fade-ins; image cards use subtle zoom-on-hover.
@@ -35,7 +35,7 @@
 - RLS: public read, write restricted to whitelisted admins.
 - Supabase Storage: single public-read/admin-write bucket. `banner-videos/` for hero video (MP4/WebM, ~100 MB max, enable/disable with cleanup). `courses/` for formation images (JPG/PNG/WebP, 5 Mo max): upload on create, replace on edit (old file auto-deleted), removed on delete; previews in admin form and list.
 - Public pages (Formations, Evenements, Partenaires, Marketplace, Donateur) and home "Formations populaires" read from database via shared fetch utility; gradient fallback when no image.
-- LMS is an external link, intentionally styled unlike other nav items. URL confirmed: `https://educationh3e.com`.
+- LMS is an external link, intentionally styled unlike other nav items. URL (user-updated): `https://educationh3e.com/lms` — applied to both desktop and mobile header buttons.
 
 ## Open questions & assumptions
 
