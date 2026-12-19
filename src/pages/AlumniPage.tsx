@@ -12,15 +12,18 @@ import { PageHeader } from '@/components/shared/PageHeader';
 import { Card, CardContent } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
+import { useTable } from '@/lib/useTable';
 
-const alumni = [
-  { name: 'Amine Benali', role: 'CEO, TechStart', year: '2020', field: 'Entrepreneuriat', location: 'Paris, FR', quote: "H3E m'a donné les outils et le réseau pour lancer ma startup." },
-  { name: 'Sophie Martin', role: 'Product Manager, Google', year: '2019', field: 'Informatique', location: 'Dublin, IE', quote: "Les formations et le réseau des ambassadeurs m'ont ouvert les portes de la tech." },
-  { name: 'Karim El Fassi', role: 'Consultant Senior, McKinsey', year: '2018', field: 'Management', location: 'Casablanca, MA', quote: "L'excellence pédagogique de H3E est reconnue dans tout le monde professionnel." },
-  { name: 'Linda Chen', role: 'Data Scientist, Microsoft', year: '2021', field: 'Data Science', location: 'Seattle, US', quote: "La formation en IA m'a préparée aux défis réels de la data science." },
-  { name: 'Omar Diallo', role: 'CFO, FinCorp', year: '2017', field: 'Finance', location: 'Abidjan, CI', quote: 'Le diplôme H3E est un vrai tremplin pour une carrière internationale.' },
-  { name: 'Maria Rossi', role: 'Marketing Director, LVMH', year: '2019', field: 'Marketing', location: 'Milan, IT', quote: 'Le réseau des ambassadeurs est une communauté soudée et bienveillante.' },
-];
+interface AlumniProfile {
+  id: string;
+  name: string;
+  role: string;
+  promo_year: string;
+  field: string;
+  location: string;
+  quote: string;
+  linkedin_url: string;
+}
 
 const benefits = [
   {
@@ -46,6 +49,8 @@ const benefits = [
 ];
 
 export function AlumniPage() {
+  const { data: alumni, loading, error } = useTable<AlumniProfile>('alumni_profiles');
+
   return (
     <div>
       <PageHeader
@@ -95,6 +100,24 @@ export function AlumniPage() {
             </p>
           </div>
 
+          {loading ? (
+            <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {[1, 2, 3, 4, 5, 6].map((i) => (
+                <Card key={i} className="h-64 animate-pulse" />
+              ))}
+            </div>
+          ) : error ? (
+            <div className="mt-12 rounded-xl border border-destructive/30 bg-destructive/10 py-16 text-center">
+              <p className="text-lg font-medium text-destructive">Impossible de charger les ambassadeurs</p>
+              <p className="mt-1 text-sm text-muted-foreground">Veuillez réessayer plus tard.</p>
+            </div>
+          ) : alumni.length === 0 ? (
+            <div className="mt-12 rounded-xl border border-dashed border-border bg-background py-20 text-center">
+              <Users className="mx-auto mb-4 h-12 w-12 text-muted-foreground/50" />
+              <p className="font-display text-2xl font-bold text-foreground">À venir</p>
+              <p className="mt-2 text-sm text-muted-foreground">Les profils de nos ambassadeurs seront présentés ici très bientôt.</p>
+            </div>
+          ) : (
           <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {alumni.map((person) => (
               <Card key={person.name} className="flex flex-col hover:-translate-y-1 hover:shadow-lg">
@@ -113,8 +136,10 @@ export function AlumniPage() {
                         <div className="text-xs text-muted-foreground">{person.role}</div>
                       </div>
                       <a
-                        href="#"
-                        aria-label="LinkedIn"
+                        href={person.linkedin_url || '#'}
+                        target={person.linkedin_url ? '_blank' : undefined}
+                        rel={person.linkedin_url ? 'noreferrer' : undefined}
+                        aria-label={`LinkedIn de ${person.name}`}
                         className="flex h-8 w-8 items-center justify-center rounded-lg border border-border text-muted-foreground transition-colors hover:border-primary hover:text-primary"
                       >
                         <Linkedin className="h-4 w-4" />
@@ -122,7 +147,7 @@ export function AlumniPage() {
                     </div>
                     <div className="mt-3 flex flex-wrap items-center gap-2">
                       <Badge variant="outline" className="text-xs">{person.field}</Badge>
-                      <Badge variant="secondary" className="text-xs">Promo {person.year}</Badge>
+                      <Badge variant="secondary" className="text-xs">Promo {person.promo_year}</Badge>
                       <span className="text-xs text-muted-foreground">{person.location}</span>
                     </div>
                   </div>
@@ -130,6 +155,7 @@ export function AlumniPage() {
               </Card>
             ))}
           </div>
+          )}
         </div>
       </section>
 
