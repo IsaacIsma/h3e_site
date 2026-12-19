@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
+  Award,
   Calendar,
   GraduationCap,
   Handshake,
@@ -26,6 +27,7 @@ type TableKey =
   | 'events'
   | 'partners'
   | 'alumni_profiles'
+  | 'ambassadors'
   | 'donation_tiers'
   | 'banner_videos';
 
@@ -137,8 +139,28 @@ const TABS: EntityTab[] = [
   },
   {
     key: 'alumni_profiles',
-    label: 'Ambassadeurs',
+    label: 'Marketplace (Ambassadeurs)',
     icon: Users,
+    fields: [
+      { name: 'name', label: 'Nom complet', type: 'text', required: true },
+      { name: 'role', label: 'Métier / poste', type: 'text' },
+      { name: 'promo_year', label: 'Année de promotion', type: 'text' },
+      { name: 'field', label: 'Domaine', type: 'text' },
+      { name: 'location', label: 'Localisation', type: 'text' },
+      { name: 'quote', label: 'Citation', type: 'textarea' },
+      { name: 'linkedin_url', label: 'Lien LinkedIn', type: 'text' },
+      { name: 'position', label: "Ordre d'affichage", type: 'number' },
+    ],
+    display: (row) => ({
+      title: String(row.name ?? ''),
+      subtitle: `${row.role ?? ''} - ${row.field ?? ''}`,
+      badges: [`Promo ${row.promo_year ?? ''}`],
+    }),
+  },
+  {
+    key: 'ambassadors',
+    label: 'Ambassadeurs',
+    icon: Award,
     fields: [
       { name: 'name', label: 'Nom complet', type: 'text', required: true },
       { name: 'role', label: 'Métier / poste', type: 'text' },

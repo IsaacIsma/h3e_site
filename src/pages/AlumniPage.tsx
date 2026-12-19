@@ -49,7 +49,7 @@ const benefits = [
 ];
 
 export function AlumniPage() {
-  const { data: alumni, loading, error } = useTable<AlumniProfile>('alumni_profiles');
+  const { data: alumni, loading, error } = useTable<AlumniProfile>('ambassadors');
 
   return (
     <div>
