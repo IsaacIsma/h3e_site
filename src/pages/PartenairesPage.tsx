@@ -87,6 +87,12 @@ export function PartenairesPage() {
               <p className="text-lg font-medium text-destructive">Impossible de charger les partenaires</p>
               <p className="mt-1 text-sm text-muted-foreground">Veuillez réessayer plus tard.</p>
             </div>
+          ) : partners.length === 0 ? (
+            <div className="mt-12 rounded-xl border border-dashed border-border bg-background py-20 text-center">
+              <Handshake className="mx-auto mb-4 h-12 w-12 text-muted-foreground/50" />
+              <p className="font-display text-2xl font-bold text-foreground">À venir</p>
+              <p className="mt-2 text-sm text-muted-foreground">Nos partenaires seront présentés ici très bientôt.</p>
+            </div>
           ) : (
           <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {partners.map((partner) => (

@@ -64,6 +64,7 @@ export function MarketplacePage() {
         </Badge>
       </PageHeader>
 
+      {!loading && alumniProfiles.length > 0 && (
       <section className="border-b border-border bg-background py-6">
         <div className="container-h3e">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center">
@@ -96,9 +97,11 @@ export function MarketplacePage() {
           </div>
         </div>
       </section>
+      )}
 
       <section className="bg-muted/30 py-12 md:py-16">
         <div className="container-h3e">
+          {alumniProfiles.length > 0 && (
           <div className="mb-8 flex items-center justify-between gap-4">
             <div>
               <p className="text-sm font-medium text-accent">La communauté H3E</p>
@@ -108,6 +111,7 @@ export function MarketplacePage() {
             </div>
             <Badge variant="outline">{filteredProfiles.length} profils</Badge>
           </div>
+          )}
 
           {loading ? (
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -119,6 +123,12 @@ export function MarketplacePage() {
             <div className="rounded-xl border border-destructive/30 bg-destructive/10 py-16 text-center">
               <p className="text-lg font-medium text-destructive">Impossible de charger les profils</p>
               <p className="mt-1 text-sm text-muted-foreground">Veuillez réessayer plus tard.</p>
+            </div>
+          ) : alumniProfiles.length === 0 ? (
+            <div className="rounded-xl border border-dashed border-border bg-background py-20 text-center">
+              <Users className="mx-auto mb-4 h-12 w-12 text-muted-foreground/50" />
+              <p className="font-display text-2xl font-bold text-foreground">À venir</p>
+              <p className="mt-2 text-sm text-muted-foreground">Les profils de nos ambassadeurs seront présentés ici très bientôt.</p>
             </div>
           ) : filteredProfiles.length === 0 ? (
             <div className="rounded-xl border border-dashed border-border bg-background py-20 text-center">
