@@ -9,6 +9,7 @@ import {
   LogOut,
   Pencil,
   Plus,
+  UserPlus,
   Trash2,
   Users,
   Video,
@@ -28,8 +29,15 @@ type TableKey =
   | 'partners'
   | 'alumni_profiles'
   | 'ambassadors'
+  | 'ambassador_applications'
   | 'donation_tiers'
   | 'banner_videos';
+
+const statusLabels: Record<string, string> = {
+  pending: 'En attente',
+  approved: 'Approuvée',
+  rejected: 'Refusée',
+};
 
 const levelLabels: Record<string, string> = {
   Debutant: 'Débutant',
@@ -199,6 +207,33 @@ const TABS: EntityTab[] = [
       title: String(row.title ?? ''),
       subtitle: String(row.video_url ?? ''),
       badges: [row.is_active === true ? 'Active' : 'Désactivée'],
+    }),
+  },
+  {
+    key: 'ambassador_applications',
+    label: 'Candidatures Ambassadeurs',
+    icon: UserPlus,
+    fields: [
+      { name: 'full_name', label: 'Nom complet', type: 'text', required: true },
+      { name: 'email', label: 'Adresse e-mail', type: 'text', required: true },
+      { name: 'phone', label: 'Téléphone', type: 'text' },
+      { name: 'promo_year', label: 'Année de promotion', type: 'text' },
+      { name: 'field', label: 'Domaine', type: 'text' },
+      { name: 'linkedin_url', label: 'Lien LinkedIn', type: 'text' },
+      { name: 'message', label: 'Motivation', type: 'textarea' },
+      {
+        name: 'status',
+        label: 'Statut',
+        type: 'select',
+        options: ['pending', 'approved', 'rejected'],
+        optionLabels: statusLabels,
+        required: true,
+      },
+    ],
+    display: (row) => ({
+      title: String(row.full_name ?? ''),
+      subtitle: `${row.email ?? ''}${row.field ? ` - ${row.field}` : ''}${row.message ? ` - ${row.message}` : ''}`,
+      badges: [statusLabels[String(row.status ?? '')] ?? String(row.status ?? '')],
     }),
   },
   {
