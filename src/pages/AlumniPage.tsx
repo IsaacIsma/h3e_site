@@ -93,11 +93,8 @@ export function AlumniPage() {
           <div className="mx-auto max-w-2xl text-center">
             <Badge variant="accent">Nos diplômés</Badge>
             <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-foreground md:text-4xl">
-              Ambassadeurs qui inspirent
+              Nos ambassadeurs
             </h2>
-            <p className="mt-4 text-lg text-muted-foreground">
-              Découvrez le parcours d'anciens étudiants qui font la différence dans leur domaine.
-            </p>
           </div>
 
           {loading ? (
