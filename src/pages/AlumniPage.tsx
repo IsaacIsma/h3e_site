@@ -126,33 +126,31 @@ export function AlumniPage() {
       </section>
 
       {/* CTA */}
-      <section className="py-16 md:py-24">
-        <div className="container-h3e">
-          <div className="relative overflow-hidden rounded-3xl gradient-hero px-6 py-14 text-center md:px-12 md:py-20">
-            <div className="absolute -right-20 -top-20 h-60 w-60 rounded-full bg-primary-400/20 blur-3xl" />
-            <div className="relative mx-auto max-w-2xl">
-              <h2 className="font-display text-3xl font-bold tracking-tight text-white md:text-4xl">
-                Vous êtes diplômé H3E ?
-              </h2>
-              <p className="mt-4 text-lg text-white/80">
-                Rejoignez le réseau des ambassadeurs et restez connecté à votre communauté. C'est gratuit.
-              </p>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">
-                <Button asChild size="xl" variant="outline" className="border-white/30 bg-transparent text-white hover:bg-white/10 hover:text-white">
-                  <a
-                    href="https://educationh3e.com/crm/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Ouvrir sa page d'ambassadeur
-                    <ExternalLink className="h-5 w-5" />
-                  </a>
-                </Button>
-                <Button size="xl" variant="accent" onClick={() => setShowForm(true)}>
-                  <UserPlus className="h-5 w-5" />
-                  Devenir ambassadeur
-                </Button>
-              </div>
+      <section className="relative overflow-hidden border-b border-border bg-muted/20 py-16 md:py-24">
+        <div className="absolute inset-0 gradient-hero opacity-[0.03]" />
+        <div className="container-h3e relative text-center">
+          <div className="mx-auto max-w-2xl">
+            <h2 className="font-display text-3xl font-bold tracking-tight text-foreground md:text-4xl">
+              Vous êtes diplômé H3E ?
+            </h2>
+            <p className="mt-4 text-lg text-muted-foreground">
+              Rejoignez le réseau des ambassadeurs et restez connecté à votre communauté. C'est gratuit.
+            </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">
+              <Button asChild size="xl" variant="outline">
+                <a
+                  href="https://educationh3e.com/crm/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Ouvrir sa page d'ambassadeur
+                  <ExternalLink className="h-5 w-5" />
+                </a>
+              </Button>
+              <Button size="xl" variant="accent" onClick={() => setShowForm(true)}>
+                <UserPlus className="h-5 w-5" />
+                Devenir ambassadeur
+              </Button>
             </div>
           </div>
         </div>
