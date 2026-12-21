@@ -160,7 +160,6 @@ export function AlumniPage() {
       <section className="bg-muted/30 py-16 md:py-24">
         <div className="container-h3e">
           <div className="mx-auto max-w-2xl text-center">
-            <Badge variant="accent">Nos diplômés</Badge>
             <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-foreground md:text-4xl">
               Nos ambassadeurs
             </h2>
