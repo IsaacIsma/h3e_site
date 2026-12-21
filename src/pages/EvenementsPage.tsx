@@ -28,6 +28,7 @@ interface EventItem {
   max_attendees: number;
   category: string;
   status: 'upcoming' | 'past';
+  image_url?: string;
 }
 
 const categoryLabels: Record<string, string> = {
@@ -97,6 +98,13 @@ export function EvenementsPage() {
             <Card className="mb-8 overflow-hidden border-primary/20 hover:shadow-lg">
               <div className="grid md:grid-cols-2">
                 <div className="gradient-hero p-8 md:p-10">
+                  {filtered[0].image_url && (
+                    <img
+                      src={filtered[0].image_url}
+                      alt={filtered[0].title}
+                      className="mb-6 h-48 w-full rounded-xl object-cover"
+                    />
+                  )}
                   <Badge className="border-white/20 bg-white/10 text-white backdrop-blur">
                     À la une
                   </Badge>
@@ -174,7 +182,16 @@ export function EvenementsPage() {
           ) : (
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
               {(tab === 'upcoming' ? filtered.slice(1) : filtered).map((event) => (
-              <Card key={event.id} className="group flex flex-col hover:-translate-y-1 hover:shadow-lg">
+              <Card key={event.id} className="group flex flex-col overflow-hidden hover:-translate-y-1 hover:shadow-lg">
+                {event.image_url && (
+                  <div className="h-44 w-full overflow-hidden">
+                    <img
+                      src={event.image_url}
+                      alt={event.title}
+                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                    />
+                  </div>
+                )}
                 <CardContent className="flex flex-1 flex-col pt-6">
                   <div className="mb-3 flex items-center justify-between">
                     <Badge variant={categoryColors[event.category] as 'default' | 'accent' | 'secondary' | 'warning' | 'success' | 'destructive'}>

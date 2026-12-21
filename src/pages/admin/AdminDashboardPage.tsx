@@ -100,6 +100,13 @@ const TABS: EntityTab[] = [
     icon: Calendar,
     fields: [
       { name: 'title', label: 'Titre', type: 'text', required: true },
+      {
+        name: 'image_file',
+        label: 'Photo illustrative',
+        type: 'file',
+        accept: 'image/jpeg,image/png,image/webp',
+        help: "Formats acceptés : JPG, PNG ou WebP. Taille maximale : 5 Mo. Laissez vide lors d'une modification pour conserver la photo actuelle.",
+      },
       { name: 'description', label: 'Description', type: 'textarea', required: true },
       { name: 'event_date', label: 'Date', type: 'date', required: true },
       { name: 'time_label', label: 'Horaires (ex. : 14:00 - 16:00)', type: 'text' },
@@ -122,6 +129,7 @@ const TABS: EntityTab[] = [
       subtitle: `${row.event_date ?? ''} - ${row.location ?? ''}`,
       badges: [String(row.category ?? ''), String(row.status ?? '')],
     }),
+    image: (row) => (typeof row.image_url === 'string' && row.image_url ? row.image_url : null),
   },
   {
     key: 'partners',
@@ -327,6 +335,26 @@ export function AdminDashboardPage() {
     return { path, url: data.publicUrl, error: '' };
   };
 
+  const uploadEventImage = async (file: File) => {
+    if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 5 * 1024 * 1024) {
+      return { path: '', url: '', error: "L'image doit être un fichier JPG, PNG ou WebP de 5 Mo maximum." };
+    }
+
+    const extension = file.type === 'image/png' ? 'png' : file.type === 'image/webp' ? 'webp' : 'jpg';
+    const path = `events/${crypto.randomUUID()}.${extension}`;
+    const { error } = await supabase.storage.from('site-media').upload(path, file, {
+      contentType: file.type,
+      cacheControl: '3600',
+      upsert: false,
+    });
+    if (error) {
+      return { path: '', url: '', error: "L'import de la photo a échoué. Vérifiez le fichier et réessayez." };
+    }
+
+    const { data } = supabase.storage.from('site-media').getPublicUrl(path);
+    return { path, url: data.publicUrl, error: '' };
+  };
+
   const getStoragePath = (url: string, folder: string): string | null => {
     const marker = `/storage/v1/object/public/site-media/${folder}/`;
     const markerIndex = url.indexOf(marker);
@@ -364,6 +392,11 @@ export function AdminDashboardPage() {
     return path ? `courses/${path}` : null;
   };
 
+  const getEventImagePath = (url: string): string | null => {
+    const path = getStoragePath(url, 'events');
+    return path ? `events/${path}` : null;
+  };
+
   const deactivateOtherVideos = async (id?: string) => {
     let query = supabase.from('banner_videos').update({ is_active: false }).eq('is_active', true);
     if (id) query = query.neq('id', id);
@@ -379,6 +412,17 @@ export function AdminDashboardPage() {
 
     if (tab.key === 'courses' && values.image_file instanceof File) {
       const uploaded = await uploadCourseImage(values.image_file);
+      if (uploaded.error) {
+        setFormError(uploaded.error);
+        setSubmitting(false);
+        return;
+      }
+      uploadedPath = uploaded.path;
+      payload = { ...payload, image_url: uploaded.url };
+    }
+
+    if (tab.key === 'events' && values.image_file instanceof File) {
+      const uploaded = await uploadEventImage(values.image_file);
       if (uploaded.error) {
         setFormError(uploaded.error);
         setSubmitting(false);
@@ -443,6 +487,18 @@ export function AdminDashboardPage() {
       previousImagePath = getCourseImagePath(String(editing.image_url ?? ''));
     }
 
+    if (tab.key === 'events' && values.image_file instanceof File) {
+      const uploaded = await uploadEventImage(values.image_file);
+      if (uploaded.error) {
+        setFormError(uploaded.error);
+        setSubmitting(false);
+        return;
+      }
+      uploadedPath = uploaded.path;
+      payload = { ...payload, image_url: uploaded.url };
+      previousImagePath = getEventImagePath(String(editing.image_url ?? ''));
+    }
+
     if (tab.key === 'banner_videos') {
       const file = values.video_file;
       if (file instanceof File) {
@@ -490,6 +546,10 @@ export function AdminDashboardPage() {
     }
     if (tab.key === 'courses' && typeof row.image_url === 'string' && row.image_url) {
       const path = getCourseImagePath(row.image_url);
+      if (path) await supabase.storage.from('site-media').remove([path]);
+    }
+    if (tab.key === 'events' && typeof row.image_url === 'string' && row.image_url) {
+      const path = getEventImagePath(row.image_url);
       if (path) await supabase.storage.from('site-media').remove([path]);
     }
     await load(tab.key);
