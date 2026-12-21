@@ -28,13 +28,14 @@
 
 - Stack: Vite + React + TypeScript + Tailwind + Supabase; 10+ pages with React Router incl. 404.
 - Font `@import` moved to HTML head to fix CSS import-ordering warning.
-- Supabase schema live: formations (incl. `image_url`), evenements, partenaires, marketplace/alumni, donateurs (incl. donation levels), banner videos; seeded from previous hardcoded data.
+- Supabase schema live: formations (incl. `image_url`), evenements (incl. `image_url`), partenaires, marketplace/alumni, donateurs (incl. donation levels), banner videos; seeded from previous hardcoded data.
 - Branding rename (user-requested): all visible "Alumni" labels replaced with "Ambassadeurs" in menus and UI text; internal routes/links kept unchanged to avoid breaking navigation.
 - Contact page hours set to Mon–Fri, 8h–16h.
 - Auth: Supabase Auth; admin access via email whitelist table. "Admin" link in footer (Support column). First-time password setup on login page (min 6 chars, confirmation, auto-login); signup gated by whitelist — no open registration. No credentials stored in code or memory.
 - RLS: public read, write restricted to whitelisted admins.
-- Supabase Storage: single public-read/admin-write bucket. `banner-videos/` for hero video (MP4/WebM, ~100 MB max, enable/disable with cleanup). `courses/` for formation images (JPG/PNG/WebP, 5 Mo max): upload on create, replace on edit (old file auto-deleted), removed on delete; previews in admin form and list.
+- Supabase Storage: single public-read/admin-write bucket. `banner-videos/` for hero video (MP4/WebM, ~100 MB max, enable/disable with cleanup). `courses/` for formation and event images (JPG/PNG/WebP, 5 Mo max): upload on create, replace on edit (old file auto-deleted), removed on delete; previews in admin form and list.
 - Public pages (Formations, Evenements, Partenaires, Marketplace, Donateur) and home "Formations populaires" read from database via shared fetch utility; gradient fallback when no image.
+- Evenements now have illustrative images like formations: upload field « Photo illustrative » in admin tab with preview, auto-replace on edit, auto-delete on remove; public Événements page shows image atop the "À la une" event and each card, with gradient fallback when absent.
 - LMS is an external link, intentionally styled unlike other nav items. URL (user-updated): `https://educationh3e.com/lms` — applied to both desktop and mobile header buttons.
 
 ## Open questions & assumptions
@@ -47,3 +48,4 @@
 - Bibliotheque page still uses static data — not yet wired to database or admin dashboard.
 - Exact hex values for purple/petrol-blue/magenta may need formal Tailwind config definition.
 - Confirm banner video-only hero is final; verify playback behavior (autoplay/loop/muted).
+- Event images reuse the `courses/` storage folder — confirm acceptable or migrate to a dedicated `events/` folder.
