@@ -76,6 +76,7 @@ const TABS: EntityTab[] = [
       { name: 'price', label: 'Prix (ex: Gratuit, 299 EUR)', type: 'text' },
       { name: 'instructor', label: 'Formateur', type: 'text' },
       { name: 'featured', label: 'Mettre en avant', type: 'checkbox' },
+      { name: 'trending', label: 'Formation Tendance du Futur', type: 'checkbox' },
       { name: 'position', label: "Ordre d'affichage", type: 'number' },
     ],
     display: (row) => ({

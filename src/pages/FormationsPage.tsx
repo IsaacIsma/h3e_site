@@ -8,6 +8,7 @@ import {
   Filter,
   Award,
   ArrowRight,
+  TrendingUp,
 } from 'lucide-react';
 import { PageHeader } from '@/components/shared/PageHeader';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
@@ -29,6 +30,7 @@ interface Course {
   price: string;
   instructor: string;
   featured?: boolean;
+  trending?: boolean;
   image_url?: string;
 }
 
@@ -69,6 +71,11 @@ export function FormationsPage() {
       return matchesSearch && matchesCategory && matchesLevel;
     });
   }, [courses, search, category, level]);
+
+  const trendingCourses = useMemo(
+    () => courses.filter((c) => c.trending === true),
+    [courses]
+  );
 
   return (
     <div>
@@ -218,6 +225,85 @@ export function FormationsPage() {
           )}
         </div>
       </section>
+
+      {/* Formation Tendance du Futur */}
+      {!loading && !error && trendingCourses.length > 0 && (
+        <section className="bg-muted/30 py-12 md:py-16">
+          <div className="container-h3e">
+            <div className="mx-auto max-w-2xl text-center">
+              <Badge variant="accent">
+                <TrendingUp className="h-3.5 w-3.5" />
+                Tendances
+              </Badge>
+              <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-foreground md:text-4xl">
+                Formation Tendance du Futur
+              </h2>
+              <p className="mt-4 text-lg text-muted-foreground">
+                Les formations qui préparent aux métiers de demain, choisies par notre équipe.
+              </p>
+            </div>
+
+            <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {trendingCourses.map((course) => (
+                <Card
+                  key={course.id}
+                  className="group flex flex-col overflow-hidden hover:-translate-y-1 hover:shadow-lg"
+                >
+                  {course.image_url && (
+                    <div className="h-44 w-full overflow-hidden">
+                      <img
+                        src={course.image_url}
+                        alt={course.title}
+                        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                      />
+                    </div>
+                  )}
+                  <CardHeader className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <Badge variant="outline">{course.category}</Badge>
+                      <Badge variant={levelColors[course.level] as 'success' | 'default' | 'warning' | 'destructive'}>
+                        {levelLabels[course.level]}
+                      </Badge>
+                    </div>
+                    <CardTitle className="text-lg leading-snug">{course.title}</CardTitle>
+                  </CardHeader>
+                  <CardContent className="flex flex-1 flex-col">
+                    <p className="text-sm leading-relaxed text-muted-foreground">
+                      {course.description}
+                    </p>
+                    <div className="mt-4 flex items-center gap-4 text-xs text-muted-foreground">
+                      <span className="flex items-center gap-1.5">
+                        <Clock className="h-3.5 w-3.5" />
+                        {course.duration}
+                      </span>
+                      <span className="flex items-center gap-1.5">
+                        <Users className="h-3.5 w-3.5" />
+                        {course.students.toLocaleString('fr-FR')}
+                      </span>
+                      <span className="flex items-center gap-1.5">
+                        <Star className="h-3.5 w-3.5 fill-accent text-accent" />
+                        {course.rating}
+                      </span>
+                    </div>
+                    <div className="mt-4 flex items-center justify-between border-t border-border pt-4">
+                      <div>
+                        <div className="text-sm font-semibold text-foreground">{course.price}</div>
+                        <div className="text-xs text-muted-foreground">par {course.instructor}</div>
+                      </div>
+                      <Button asChild size="sm" variant="default">
+                        <Link to="/contact">
+                          S'inscrire
+                          <ArrowRight className="h-3.5 w-3.5" />
+                        </Link>
+                      </Button>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Certification banner */}
       <section className="bg-muted/30 py-12 md:py-16">
