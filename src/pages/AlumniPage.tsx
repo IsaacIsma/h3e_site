@@ -138,11 +138,19 @@ export function AlumniPage() {
                 Rejoignez le réseau des ambassadeurs et restez connecté à votre communauté. C'est gratuit.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">
-                <Button asChild size="xl" variant="accent">
-                  <Link to="/contact">
-                    Rejoindre le réseau
-                    <ArrowRight className="h-5 w-5" />
-                  </Link>
+                <Button asChild size="xl" variant="outline" className="border-white/30 bg-transparent text-white hover:bg-white/10 hover:text-white">
+                  <a
+                    href="https://educationh3e.com/crm/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Ouvrir sa page d'ambassadeur
+                    <ExternalLink className="h-5 w-5" />
+                  </a>
+                </Button>
+                <Button size="xl" variant="accent" onClick={() => setShowForm(true)}>
+                  <UserPlus className="h-5 w-5" />
+                  Devenir ambassadeur
                 </Button>
               </div>
             </div>
@@ -164,22 +172,6 @@ export function AlumniPage() {
               encadrent les étudiants et représentent H3E auprès des entreprises et des
               institutions partout dans le monde.
             </p>
-            <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-              <Button asChild size="lg" variant="outline">
-                <a
-                  href="https://educationh3e.com/crm/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Ouvrir sa page d'ambassadeur
-                  <ExternalLink className="h-4 w-4" />
-                </a>
-              </Button>
-              <Button size="lg" variant="accent" onClick={() => setShowForm(true)}>
-                <UserPlus className="h-4 w-4" />
-                Devenir ambassadeur
-              </Button>
-            </div>
           </div>
 
           {loading ? (
