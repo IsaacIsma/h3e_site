@@ -164,12 +164,6 @@ export function AlumniPage() {
             <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-foreground md:text-4xl">
               Nos ambassadeurs
             </h2>
-            <p className="mt-6 max-w-3xl text-lg leading-relaxed text-muted-foreground">
-              Les ambassadeurs H3E sont des diplômés qui portent les valeurs de l'école et
-              partagent leur expérience avec la nouvelle génération. Ils animent le réseau,
-              encadrent les étudiants et représentent H3E auprès des entreprises et des
-              institutions partout dans le monde.
-            </p>
           </div>
 
           {loading ? (

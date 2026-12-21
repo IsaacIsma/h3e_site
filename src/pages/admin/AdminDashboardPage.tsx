@@ -280,11 +280,12 @@ export function AdminDashboardPage() {
   const load = useCallback(async (table: TableKey) => {
     setLoading(true);
     setLoadError(null);
-    const { data, error } = await supabase
-      .from(table)
-      .select('*')
-      .order('position', { ascending: true })
-      .order('created_at', { ascending: true });
+    let query = supabase.from(table).select('*');
+    if (table !== 'ambassador_applications') {
+      query = query.order('position', { ascending: true });
+    }
+    query = query.order('created_at', { ascending: true });
+    const { data, error } = await query;
     if (error) {
       setLoadError("Impossible de charger les données. Vérifiez votre connexion.");
       setRows([]);
