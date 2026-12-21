@@ -125,6 +125,31 @@ export function AlumniPage() {
         </div>
       </section>
 
+      {/* CTA */}
+      <section className="py-16 md:py-24">
+        <div className="container-h3e">
+          <div className="relative overflow-hidden rounded-3xl gradient-hero px-6 py-14 text-center md:px-12 md:py-20">
+            <div className="absolute -right-20 -top-20 h-60 w-60 rounded-full bg-primary-400/20 blur-3xl" />
+            <div className="relative mx-auto max-w-2xl">
+              <h2 className="font-display text-3xl font-bold tracking-tight text-white md:text-4xl">
+                Vous êtes diplômé H3E ?
+              </h2>
+              <p className="mt-4 text-lg text-white/80">
+                Rejoignez le réseau des ambassadeurs et restez connecté à votre communauté. C'est gratuit.
+              </p>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">
+                <Button asChild size="xl" variant="accent">
+                  <Link to="/contact">
+                    Rejoindre le réseau
+                    <ArrowRight className="h-5 w-5" />
+                  </Link>
+                </Button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Featured alumni */}
       <section className="bg-muted/30 py-16 md:py-24">
         <div className="container-h3e">
@@ -356,31 +381,6 @@ export function AlumniPage() {
           </div>
         </div>
       )}
-
-      {/* CTA */}
-      <section className="py-16 md:py-24">
-        <div className="container-h3e">
-          <div className="relative overflow-hidden rounded-3xl gradient-hero px-6 py-14 text-center md:px-12 md:py-20">
-            <div className="absolute -right-20 -top-20 h-60 w-60 rounded-full bg-primary-400/20 blur-3xl" />
-            <div className="relative mx-auto max-w-2xl">
-              <h2 className="font-display text-3xl font-bold tracking-tight text-white md:text-4xl">
-                Vous êtes diplômé H3E ?
-              </h2>
-              <p className="mt-4 text-lg text-white/80">
-                Rejoignez le réseau des ambassadeurs et restez connecté à votre communauté. C'est gratuit.
-              </p>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">
-                <Button asChild size="xl" variant="accent">
-                  <Link to="/contact">
-                    Rejoindre le réseau
-                    <ArrowRight className="h-5 w-5" />
-                  </Link>
-                </Button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
     </div>
   );
 }
