@@ -157,10 +157,10 @@ export function AlumniPage() {
       </section>
 
       {/* Featured alumni */}
-      <section className="bg-muted/30 py-16 md:py-24">
+      <section className="bg-muted/30 pb-16 pt-10 md:pb-24 md:pt-12">
         <div className="container-h3e">
           <div className="mx-auto max-w-2xl text-center">
-            <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-foreground md:text-4xl">
+            <h2 className="font-display text-3xl font-bold tracking-tight text-foreground md:text-4xl">
               Nos ambassadeurs
             </h2>
           </div>
