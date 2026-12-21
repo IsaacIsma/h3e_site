@@ -131,7 +131,7 @@ export function AlumniPage() {
         <div className="container-h3e relative text-center">
           <div className="mx-auto max-w-2xl">
             <h2 className="font-display text-3xl font-bold tracking-tight text-foreground md:text-4xl">
-              Vous êtes diplômé H3E ?
+              Ambassadeurs H3E
             </h2>
             <p className="mt-4 text-lg text-muted-foreground">
               Rejoignez le réseau des ambassadeurs et restez connecté à votre communauté. C'est gratuit.
