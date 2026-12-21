@@ -125,12 +125,15 @@ export function AlumniPage() {
         </div>
       </section>
 
-      {/* Ambassadeurs H3E */}
+      {/* Featured alumni */}
       <section className="bg-muted/30 py-16 md:py-24">
         <div className="container-h3e">
-          <div className="mx-auto max-w-3xl text-center">
-            <Badge variant="accent">Ambassadeurs H3E</Badge>
-            <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
+          <div className="mx-auto max-w-2xl text-center">
+            <Badge variant="accent">Nos diplômés</Badge>
+            <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-foreground md:text-4xl">
+              Nos ambassadeurs
+            </h2>
+            <p className="mt-6 max-w-3xl text-lg leading-relaxed text-muted-foreground">
               Les ambassadeurs H3E sont des diplômés qui portent les valeurs de l'école et
               partagent leur expérience avec la nouvelle génération. Ils animent le réseau,
               encadrent les étudiants et représentent H3E auprès des entreprises et des
@@ -152,18 +155,6 @@ export function AlumniPage() {
                 Devenir ambassadeur
               </Button>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Featured alumni */}
-      <section className="py-16 md:py-24">
-        <div className="container-h3e">
-          <div className="mx-auto max-w-2xl text-center">
-            <Badge variant="accent">Nos diplômés</Badge>
-            <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-foreground md:text-4xl">
-              Nos ambassadeurs
-            </h2>
           </div>
 
           {loading ? (
